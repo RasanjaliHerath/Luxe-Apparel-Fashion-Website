@@ -21,7 +21,7 @@ export const LingerieProducts = [
     {
     id: 105,
     name: "Silk Eye Mask",
-    price: 2400,
+    price: 1000,
     originalPrice: null,
     brand: "SILKSOFT",
     category: "accessories",
@@ -56,8 +56,8 @@ export const LingerieProducts = [
   {
     id: 107,
     name: "Floral Lace Gloves",
-    price: 1250,
-    originalPrice: 1600,
+    price: 1000,
+    originalPrice: 1500,
     brand: "INTIMO",
     category: "accessories",
     gender: "lingerie",

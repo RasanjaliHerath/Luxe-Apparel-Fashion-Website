@@ -50,42 +50,5 @@ export const categories = [
 
 
 
-  // Women
-  // {
-  //   value: 'casualwear-women',
-  //   label: 'Casualwear (Women)',
-  //   count: clothingProducts.filter(p =>
-  //     ['tops & t shirts', 'shirts', 'skirts & shorts', 'bottoms', 'jumpsuits & playsuits', 'jackets', 'kaftans & tunics'].includes(p.category) && p.gender === 'women'
-  //   ).length
-  // },
-  // {
-  //   value: 'formalwear-women',
-  //   label: 'Formalwear (Women)',
-  //   count: clothingProducts.filter(p =>
-  //     ['dresses', 'shirts & tops', 'pants & trousers', 'skirts', 'blazers & coats'].includes(p.category) && p.gender === 'women'
-  //   ).length
-  // },
-  // {
-  //   value: 'nightwear-women',
-  //   label: 'Nightwear (Women)',
-  //   count: clothingProducts.filter(p =>
-  //     ['night shirts', 'nightgowns & chemises', 'robes', 'pyjama sets', 'pyjama tops', 'pyjama bottoms'].includes(p.category) && p.gender === 'women'
-  //   ).length
-  // },
-  // {
-  //   value: 'lingerie',
-  //   label: 'Lingerie (Women)',
-  //   count: clothingProducts.filter(p =>
-  //     ['accessories', 'bras', 'briefs', 'panty packs', 'underskirts', 'petticoats'].includes(p.category) && p.gender === 'women'
-  //   ).length
-  // },
-  // {
-  //   value: 'swim-beachwear',
-  //   label: 'Swim & Beachwear (Women)',
-  //   count: clothingProducts.filter(p =>
-  //     ['swim tops', 'swim bottoms', 'winterwear', 'cardigans'].includes(p.category) && p.gender === 'women'
-  //   ).length
-  // },
-
 
 ];

@@ -1,5 +1,13 @@
 
-const ProductListItem = ({ product, visibleSections, hoveredProduct, setHoveredProduct, likedProducts, addToCart, toggleLike }) => (
+const ProductListItem = ({
+  product,
+  visibleSections = new Set(),
+  hoveredProduct = null,
+  setHoveredProduct = () => {},
+  likedProducts = new Set(),
+  addToCart = () => {},
+  toggleLike = () => {}
+}) => (
   <div
     key={product.id}
     className={`product-card ${visibleSections.has('products') ? 'animate-slideInLeft' : ''}`}
@@ -84,12 +92,12 @@ const ProductListItem = ({ product, visibleSections, hoveredProduct, setHoveredP
             </div>
           </div>
           <div style={{ display: 'flex', gap: '8px' }}>
-            <button 
+            {/* <button 
               className="luxury-button"
               onClick={() => addToCart(product.id)}
             >
               Add to Cart
-            </button>
+            </button> */}
             <button 
               onClick={() => toggleLike(product.id)}
               className="icon-button"

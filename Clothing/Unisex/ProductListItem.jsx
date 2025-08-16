@@ -84,12 +84,12 @@ const ProductListItem = ({ product, visibleSections, hoveredProduct, setHoveredP
             </div>
           </div>
           <div style={{ display: 'flex', gap: '8px' }}>
-            <button 
+            {/* <button 
               className="luxury-button"
               onClick={() => addToCart(product.id)}
             >
               Add to Cart
-            </button>
+            </button> */}
             <button 
               onClick={() => toggleLike(product.id)}
               className="icon-button"

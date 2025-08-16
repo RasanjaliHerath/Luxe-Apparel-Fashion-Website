@@ -199,7 +199,7 @@ const ClothingFilters = ({
             </select>
 
             <div style={{ display: 'flex', overflow: 'hidden' }}>
-              <button
+               <button
                 onClick={() => setViewMode('grid')}
                 className={`view-toggle ${viewMode === 'grid' ? 'active' : ''}`}
               >
@@ -207,7 +207,7 @@ const ClothingFilters = ({
               </button>
               <button
                 onClick={() => setViewMode('list')}
-                className={`view-toggle ${viewMode === 'grid' ? 'list' : ''}`}
+                className={`view-toggle ${viewMode === 'list' ? 'active' : ''}`}
               >
                 ☰
               </button>

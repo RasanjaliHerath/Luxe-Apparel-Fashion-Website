@@ -117,7 +117,7 @@ const ProductCard = ({
 
         {/* Overlay Actions */}
         <div className="overlay">
-          <button className="icon-button" onClick={() => addToCart(product.id)} title="Add to Cart">🛒</button>
+          {/* <button className="icon-button" onClick={() => addToCart(product.id)} title="Add to Cart">🛒</button> */}
           <button 
             className="icon-button"
             onClick={() => toggleLike(product.id)}
@@ -129,7 +129,7 @@ const ProductCard = ({
           >
             ❤️
           </button>
-          <button className="icon-button" title="Quick View">👁️</button>
+          {/* <button className="icon-button" title="Quick View">👁️</button> */}
         </div>
 
         {/* Badges */}

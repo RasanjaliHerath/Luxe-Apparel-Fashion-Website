@@ -1,15 +1,14 @@
-import React from 'react';
 import { getColorStyle } from './ClothingData';
 
 const ProductCard = ({ 
   product, 
   index, 
-  visibleSections, 
-  hoveredProduct, 
-  setHoveredProduct, 
-  likedProducts, 
-  toggleLike, 
-  addToCart 
+  visibleSections = new Set(), 
+  hoveredProduct = null, 
+  setHoveredProduct = () => {}, 
+  likedProducts = new Set(), 
+  toggleLike = () => {}, 
+  addToCart = () => {} 
 }) => {
   return (
     <div
@@ -117,7 +116,7 @@ const ProductCard = ({
 
         {/* Overlay Actions */}
         <div className="overlay">
-          <button className="icon-button" onClick={() => addToCart(product.id)} title="Add to Cart">🛒</button>
+          {/* <button className="icon-button" onClick={() => addToCart(product.id)} title="Add to Cart">🛒</button> */}
           <button 
             className="icon-button"
             onClick={() => toggleLike(product.id)}
@@ -129,7 +128,7 @@ const ProductCard = ({
           >
             ❤️
           </button>
-          <button className="icon-button" title="Quick View">👁️</button>
+          {/* <button className="icon-button" title="Quick View">👁️</button> */}
         </div>
 
         {/* Badges */}

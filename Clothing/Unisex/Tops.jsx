@@ -8,8 +8,8 @@ export const TopsProducts = [
   {
     id: 53,
     name: "Classic Cotton T-Shirt",
-    price: 1549,
-    originalPrice: 1869,
+    price: 1000,
+    originalPrice: 1569,
     brand: "ZARA",
     category: "t-shirts",
     gender: "Tops",
@@ -25,7 +25,7 @@ export const TopsProducts = [
   {
     id: 54,
     name: "Graphic Print T-Shirt",
-    price: 1859,
+    price: 1000,
     originalPrice: null,
     brand: "H&M",
     category: "t-shirts",
@@ -59,7 +59,7 @@ export const TopsProducts = [
   {
     id: 56,
     name: "Oversized Street Hoodie",
-    price: 1999,
+    price: 1000,
     originalPrice: null,
     brand: "NIKE",
     category: "hoodies",
