@@ -29,8 +29,8 @@ export default function FilterSidebar({
 }) {
   return (
     <div className="lg:w-80 flex-shrink-0">
-      <div className="bg-white rounded-2xl p-6 shadow-lg sticky top-8">
-        <h3 className="text-lg font-medium text-black mb-6">Categories</h3>
+      <div className="bg-gray-900 rounded-2xl p-6 shadow-lg sticky top-8">
+        <h3 className="text-lg font-medium text-white mb-6">Categories</h3>
         <div className="space-y-3">
           {categories.map((category) => (
             <button
@@ -38,31 +38,33 @@ export default function FilterSidebar({
               onClick={() => setSelectedCategory(category.id)}
               className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors duration-300 ${
                 selectedCategory === category.id
-                  ? "bg-amber-50 text-amber-600 border border-amber-200"
-                  : "hover:bg-gray-50 text-gray-700"
+                  ? "bg-amber-700 text-amber-200 border border-amber-600"
+                  : "hover:bg-gray-800 text-white"
               }`}
             >
               <span className="font-medium">{category.name}</span>
-              <span className="text-sm text-gray-500">({category.count})</span>
+              <span className="text-sm text-gray-400">({category.count})</span>
             </button>
           ))}
         </div>
 
         {/* Size Filter */}
-        <div className="mt-8 pt-8 border-t border-gray-200">
-          <h4 className="font-medium text-black mb-4">Size (US)</h4>
+        <div className="mt-8 pt-8 border-t border-gray-700">
+          <h4 className="font-medium text-white mb-4">Size (US)</h4>
           <div className="grid grid-cols-4 gap-2">
             {["6", "7", "8", "9", "10", "11", "12", "13"].map((size) => (
               <button
                 key={size}
                 className={`p-2 border rounded-lg text-sm font-medium transition-colors duration-300 ${
                   selectedSizes.includes(size)
-                    ? "bg-amber-50 border-amber-400 text-amber-600"
-                    : "border-gray-200 hover:bg-amber-50 hover:border-amber-400"
+                    ? "bg-amber-700 border-amber-500 text-amber-200"
+                    : "border-gray-700 hover:bg-gray-800 hover:border-amber-500 text-white"
                 }`}
                 onClick={() => {
                   setSelectedSizes((prev) =>
-                    prev.includes(size) ? prev.filter((s) => s !== size) : [...prev, size]
+                    prev.includes(size)
+                      ? prev.filter((s) => s !== size)
+                      : [...prev, size]
                   );
                 }}
               >
@@ -73,17 +75,17 @@ export default function FilterSidebar({
         </div>
 
         {/* Brand Filter */}
-        <div className="mt-8 pt-8 border-t border-gray-200">
-          <h4 className="font-medium text-black mb-4">Brands</h4>
+        <div className="mt-8 pt-8 border-t border-gray-700">
+          <h4 className="font-medium text-white mb-4">Brands</h4>
           <div className="space-y-2">
             {brands.map((brand) => (
               <label
                 key={brand}
-                className="flex items-center gap-3 cursor-pointer hover:text-amber-600"
+                className="flex items-center gap-3 cursor-pointer hover:text-amber-400"
               >
                 <input
                   type="checkbox"
-                  className="rounded border-gray-300"
+                  className="rounded border-gray-600 bg-gray-800"
                   checked={selectedBrands.includes(brand)}
                   onChange={() => {
                     setSelectedBrands((prev) =>
@@ -93,7 +95,7 @@ export default function FilterSidebar({
                     );
                   }}
                 />
-                <span className="text-sm">{brand}</span>
+                <span className="text-sm text-white">{brand}</span>
               </label>
             ))}
           </div>
