@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import ProductCard from '../ProductCard.jsx';
-import ProductListItem from '../ProductListItem.jsx';
+import ProductCard from './ProductCard.jsx';
+import ProductListItem from './ProductListItem.jsx';
 import { TopsProducts } from './Tops.jsx';
 
 const TopsPage = () => {

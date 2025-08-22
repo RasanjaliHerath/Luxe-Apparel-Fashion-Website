@@ -243,7 +243,34 @@ const ProductCard = ({
             )}
           </div>
         </div>
+
+
       </div>
+                      <div style={{
+  display: 'flex',
+  gap: '4px',
+  animation: 'fadeIn 0.3s ease'
+}}>
+  <button
+    style={{
+      padding: '6px 12px',
+      backgroundColor: '#eb130bff', // WhatsApp green
+      color: 'white',
+      border: 'none',
+      borderRadius: '4px',
+      cursor: 'pointer',
+      fontWeight: 'bold',
+    }}
+    onClick={() => {
+      const phoneNumber = 'YOUR_PHONE_NUMBER'; // e.g., '919876543210' with country code but no '+'
+      const message = encodeURIComponent('Hello, I want to buy this product.');
+      const url = `https://wa.me/${phoneNumber}?text=${message}`;
+      window.open(url, '_blank');
+    }}
+  >
+    Buy 
+  </button>
+</div>
     </div>
   );
 };

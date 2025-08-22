@@ -1,5 +1,4 @@
-import React from 'react';
-import { brands, sizes, colors, genders, getColorStyle } from './ClothingData';
+import { brands, colors, genders, getColorStyle, sizes } from './ClothingData';
 
 
 const ClothingFilters = ({
@@ -306,21 +305,25 @@ const ClothingFilters = ({
                       onClick={() => setSelectedColor(selectedColor === color ? 'all' : color)}
                       className={`filter-tag ${selectedColor === color ? 'active' : ''}`}
                       style={{ 
-                        padding: '8px 12px', 
-                        fontSize: '10px',
+                        padding: '10px 14px', 
+                        fontSize: '13px',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '4px'
+                        gap: '8px',
+                        minWidth: '80px',
+                        justifyContent: 'flex-start'
                       }}
                     >
                       <div style={{
-                        width: '12px',
-                        height: '12px',
+                        width: '20px',
+                        height: '20px',
                         borderRadius: '50%',
                         backgroundColor: getColorStyle(color),
-                        border: '1px solid #d1d5db'
+                        border: '2px solid #d1d5db',
+                        marginRight: '6px',
+                        flexShrink: 0
                       }} />
-                      {color}
+                      <span style={{whiteSpace: 'nowrap'}}>{color}</span>
                     </button>
                   ))}
                 </div>

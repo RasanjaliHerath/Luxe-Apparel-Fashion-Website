@@ -3,14 +3,17 @@ import { getColorStyle } from './ClothingData';
 
 const ProductCard = ({ 
   product, 
-  index, 
+  index = 0, 
   visibleSections, 
-  hoveredProduct, 
-  setHoveredProduct, 
-  likedProducts, 
-  toggleLike, 
-  addToCart 
+  hoveredProduct = null, 
+  setHoveredProduct = () => {}, 
+  likedProducts = new Set(),
+  toggleLike = () => {}, 
+  addToCart = () => {} 
 }) => {
+  // Ensure likedProducts is always a Set
+  const safeLikedProducts = likedProducts instanceof Set ? likedProducts : new Set();
+
   return (
     <div
       key={product.id}
@@ -18,10 +21,10 @@ const ProductCard = ({
       style={{ 
         animationDelay: `${index * 100}ms`,
         position: 'relative',
-        opacity: 1 // Always visible
+        opacity: 1
       }}
-      onMouseEnter={() => setHoveredProduct(product.id)}
-      onMouseLeave={() => setHoveredProduct(null)}
+      onMouseEnter={() => setHoveredProduct && setHoveredProduct(product.id)}
+      onMouseLeave={() => setHoveredProduct && setHoveredProduct(null)}
     >
       <style>{`
         @keyframes fadeInUp {
@@ -62,18 +65,9 @@ const ProductCard = ({
           font-weight: 600;
           text-transform: uppercase;
         }
-        .badge-new {
-          background: #10b981;
-          color: white;
-        }
-        .badge-sale {
-          background: #ef4444;
-          color: white;
-        }
-        .badge-brand {
-          background: #e5e7eb;
-          color: #374151;
-        }
+        .badge-new { background: #10b981; color: white; }
+        .badge-sale { background: #ef4444; color: white; }
+        .badge-brand { background: #e5e7eb; color: #374151; }
         .icon-button {
           width: 48px;
           height: 48px;
@@ -87,17 +81,10 @@ const ProductCard = ({
           transition: all 0.3s ease;
           backdrop-filter: blur(10px);
         }
-        .icon-button:hover {
-          background: #f59e0b;
-          color: #000;
-          transform: scale(1.1);
-        }
+        .icon-button:hover { background: #f59e0b; color: #000; transform: scale(1.1); }
         .overlay {
           position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
+          top: 0; left: 0; right: 0; bottom: 0;
           background: rgba(0, 0, 0, 0.6);
           display: flex;
           align-items: center;
@@ -106,9 +93,7 @@ const ProductCard = ({
           opacity: 1;
           transition: opacity 0.5s ease;
         }
-        .product-card:hover .overlay {
-          opacity: 1;
-        }
+        .product-card:hover .overlay { opacity: 1; }
       `}</style>
 
       {/* Product Image */}
@@ -117,19 +102,17 @@ const ProductCard = ({
 
         {/* Overlay Actions */}
         <div className="overlay">
-          {/* <button className="icon-button" onClick={() => addToCart(product.id)} title="Add to Cart">🛒</button> */}
           <button 
             className="icon-button"
-            onClick={() => toggleLike(product.id)}
+            onClick={() => toggleLike && toggleLike(product.id)}
             title="Add to Wishlist"
             style={{
-              background: likedProducts.has(product.id) ? '#ef4444' : 'rgba(255, 255, 255, 0.9)',
-              color: likedProducts.has(product.id) ? 'white' : '#374151'
+              background: safeLikedProducts.has(product.id) ? '#ef4444' : 'rgba(255, 255, 255, 0.9)',
+              color: safeLikedProducts.has(product.id) ? 'white' : '#374151'
             }}
           >
             ❤️
           </button>
-          {/* <button className="icon-button" title="Quick View">👁️</button> */}
         </div>
 
         {/* Badges */}
@@ -140,12 +123,7 @@ const ProductCard = ({
 
         {/* Quick Size Selector */}
         {hoveredProduct === product.id && (
-          <div className="animate-fadeInUp" style={{
-            position: 'absolute',
-            bottom: '16px',
-            left: '16px',
-            right: '16px'
-          }}>
+          <div className="animate-fadeInUp" style={{ position: 'absolute', bottom: '16px', left: '16px', right: '16px' }}>
             <div style={{
               background: 'rgba(255, 255, 255, 0.9)',
               backdropFilter: 'blur(10px)',
@@ -195,15 +173,9 @@ const ProductCard = ({
           </div>
         </div>
 
-        <h3 style={{ 
-          fontWeight: '600', 
-          color: '#1f2937', 
-          marginBottom: '8px',
-          transition: 'color 0.3s ease',
-          cursor: 'pointer'
-        }}
-        onMouseOver={(e) => e.target.style.color = '#f59e0b'}
-        onMouseOut={(e) => e.target.style.color = '#1f2937'}>
+        <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '8px', transition: 'color 0.3s ease', cursor: 'pointer' }}
+            onMouseOver={(e) => e.target.style.color = '#f59e0b'}
+            onMouseOut={(e) => e.target.style.color = '#1f2937'}>
           {product.name}
         </h3>
 
@@ -245,6 +217,31 @@ const ProductCard = ({
           </div>
         </div>
       </div>
+      <div style={{
+  display: 'flex',
+  gap: '4px',
+  animation: 'fadeIn 0.3s ease'
+}}>
+  <button
+    style={{
+      padding: '6px 12px',
+      backgroundColor: '#eb130bff',
+      color: 'white',
+      border: 'none',
+      borderRadius: '4px',
+      cursor: 'pointer',
+      fontWeight: 'bold',
+    }}
+    onClick={() => {
+      const phoneNumber = 'YOUR_PHONE_NUMBER';
+      const message = encodeURIComponent('Hello, I want to buy this product.');
+      const url = `https://wa.me/${phoneNumber}?text=${message}`;
+      window.open(url, '_blank');
+    }}
+  >
+    Buy 
+  </button>
+</div>
     </div>
   );
 };

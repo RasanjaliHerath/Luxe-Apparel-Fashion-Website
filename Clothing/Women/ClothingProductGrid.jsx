@@ -224,7 +224,7 @@ console.log('currentPage:', currentPage, 'totalPages:', totalPages);
       )}
 
       {/* Load More Button */}
-      <div style={{ textAlign: 'center', marginTop: '48px' }}>
+      {/* <div style={{ textAlign: 'center', marginTop: '48px' }}>
         <button 
           className="luxury-button"
           style={{
@@ -243,7 +243,7 @@ console.log('currentPage:', currentPage, 'totalPages:', totalPages);
         >
           View More Collections
         </button>
-      </div>
+      </div> */}
     </section>
   );
 };

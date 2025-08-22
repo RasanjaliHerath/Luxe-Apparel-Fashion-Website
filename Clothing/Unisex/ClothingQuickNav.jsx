@@ -3,7 +3,12 @@ import { categories } from './ClothingData';
 
 const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCategory }) => {
   return (
-    <section style={{ padding: '48px 0', background: 'linear-gradient(90deg, #f9fafb 0%, #fefce8 100%)' }}>
+    <section
+      style={{
+        padding: '48px 0',
+        background: 'linear-gradient(90deg, #f9fafb 0%, #fefce8 100%)',
+      }}
+    >
       <style>{`
         @keyframes fadeInUp {
           from { opacity: 0; transform: translateY(30px); }
@@ -11,7 +16,9 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
         }
         .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
         .filter-tag {
-          padding: 8px 16px;
+          flex: 0 0 auto;
+          width: 120px;
+          padding: 16px;
           background: #f3f4f6;
           color: #374151;
           border: 2px solid transparent;
@@ -20,6 +27,7 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
           transition: all 0.3s ease;
           font-size: 14px;
           font-weight: 500;
+          text-align: center;
         }
         .filter-tag:hover {
           background: #f59e0b;
@@ -31,36 +39,75 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
           color: #000;
           border-color: #d97706;
         }
+
+        /* Desktop: 8 items per row */
+        @media (min-width: 1024px) {
+          .filter-tag {
+            width: calc(100% / 8 - 16px);
+          }
+        }
+
+        /* Mobile: 2 items visible */
+        @media (max-width: 640px) {
+          .filter-tag {
+            width: calc(100% / 2 - 12px);
+          }
+        }
       `}</style>
 
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
-        <div className={visibleSections.has('quick-nav') ? 'animate-fadeInUp' : ''} 
-             id="quick-nav" 
-             data-section
-             style={{ opacity: visibleSections.has('quick-nav') ? 1 : 0 }}>
-          <h2 style={{ fontSize: '2rem', fontWeight: 'bold', textAlign: 'center', color: '#1f2937', marginBottom: '32px' }}>
+        <div
+          className={visibleSections.has('quick-nav') ? 'animate-fadeInUp' : ''}
+          id="quick-nav"
+          data-section
+          style={{ opacity: visibleSections.has('quick-nav') ? 1 : 0 }}
+        >
+          <h2
+            style={{
+              fontSize: '2rem',
+              fontWeight: 'bold',
+              textAlign: 'center',
+              color: '#1f2937',
+              marginBottom: '32px',
+            }}
+          >
             Shop by Category
           </h2>
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', 
-            gap: '16px' 
-          }}>
+
+          {/* Scrollable horizontal flex container */}
+          <div
+            style={{
+              display: 'flex',
+              gap: '16px',
+              overflowX: 'auto',
+              paddingBottom: '12px',
+              WebkitOverflowScrolling: 'touch',
+              borderBottom: '1px solid #e5e7eb', // just to show area
+            }}
+          >
             {categories.slice(1).map((category, index) => (
               <button
                 key={category.value}
-                className={`filter-tag ${selectedCategory === category.value ? 'active' : ''}`}
+                className={`filter-tag ${
+                  selectedCategory === category.value ? 'active' : ''
+                }`}
                 onClick={() => {
                   setSelectedCategory(category.value);
-                  document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+                  document
+                    .getElementById('products')
+                    ?.scrollIntoView({ behavior: 'smooth' });
                 }}
                 style={{
-                  padding: '16px',
-                  textAlign: 'center',
-                  animationDelay: `${index * 100}ms`
+                  animationDelay: `${index * 100}ms`,
                 }}
               >
-                <div style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '4px' }}>
+                <div
+                  style={{
+                    fontSize: '1.5rem',
+                    fontWeight: 'bold',
+                    marginBottom: '4px',
+                  }}
+                >
                   {category.count}
                 </div>
                 <div style={{ fontSize: '0.75rem', fontWeight: '600' }}>
