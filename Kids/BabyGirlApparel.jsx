@@ -1,0 +1,166 @@
+import image1 from "../../../assets/Clothing/Kids/BGirl1.webp";
+import image2 from "../../../assets/Clothing/Kids/BGirl2.webp";
+import image3 from "../../../assets/Clothing/Kids/BGirl3.webp";
+import image4 from "../../../assets/Clothing/Kids/BGirl4.webp";
+import image5 from "../../../assets/Clothing/Kids/BGirl5.webp";
+import image6 from "../../../assets/Clothing/Kids/BGirl6.webp";
+import image7 from "../../../assets/Clothing/Kids/BGirl7.webp";
+import image8 from "../../../assets/Clothing/Kids/BGirl8.webp";
+import image9 from "../../../assets/Clothing/Kids/BGirl9.webp"; 
+
+
+export const BabyGirlApparel = [
+  {
+    id: 13,
+    name: "Floral Cotton Tee",
+    price: 799,
+    originalPrice: 949,
+    brand: "CARTER'S",
+    category: "babygirl-tops-t-shirts",
+    gender: "baby-girls",
+    size: ["0-3M", "3-6M", "6-9M", "9-12M", "12-18M"],
+    color: ["Pink", "White", "Yellow"],
+    rating: 4.7,
+    reviews: 52,
+    isNew: true,
+    isSale: false,
+    image: image1,
+    tags: ["soft", "cotton", "casual"]
+  },
+  {
+    id: 14,
+    name: "Polka Dot Pinafore Dress",
+    price: 969,
+    originalPrice: 1189,
+    brand: "MOTHERCARE",
+    category: "babygirl-dresses-pinafores",
+    gender: "baby-girls",
+    size: ["0-3M", "3-6M", "6-9M", "9-12M", "12-18M"],
+    color: ["Pink", "Navy"],
+    rating: 4.8,
+    reviews: 61,
+    isNew: true,
+    isSale: true,
+    image: image2,
+    tags: ["dress", "pinafore", "cute"]
+  },
+  {
+    id: 15,
+    name: "Summer Overalls Set",
+    price: 979,
+    originalPrice: null,
+    brand: "H&M",
+    category: "babygirl-sets-overalls",
+    gender: "baby-girls",
+    size: ["0-3M", "3-6M", "6-9M", "9-12M"],
+    color: ["Beige", "White"],
+    rating: 4.6,
+    reviews: 48,
+    isNew: true,
+    isSale: false,
+    image: image3,
+    tags: ["set", "overalls", "summer"]
+  },
+  {
+    id: 16,
+    name: "Classic Denim Dungarees",
+    price: 985,
+    originalPrice: 1099,
+    brand: "NEXT",
+    category: "babygirl-dungarees",
+    gender: "baby-girls",
+    size: ["0-3M", "3-6M", "6-9M", "9-12M"],
+    color: ["Blue", "Light Wash"],
+    rating: 4.5,
+    reviews: 37,
+    isNew: false,
+    isSale: true,
+    image: image4,
+    tags: ["denim", "playwear", "dungarees"]
+  },
+  {
+    id: 17,
+    name: "Frilled Skirt with Shorts",
+    price: 955,
+    originalPrice: 1069,
+    brand: "GAP",
+    category: "babygirl-shorts-skirts",
+    gender: "baby-girls",
+    size: ["0-3M", "3-6M", "6-9M", "9-12M"],
+    color: ["Pink", "Lavender"],
+    rating: 4.6,
+    reviews: 41,
+    isNew: true,
+    isSale: false,
+    image: image5,
+    tags: ["skirt", "shorts", "playwear"]
+  },
+  {
+    id: 18,
+    name: "Soft Cotton Leggings",
+    price: 935,
+    originalPrice: 1045,
+    brand: "ZARA",
+    category: "babygirl-bottoms",
+    gender: "baby-girls",
+    size: ["0-3M", "3-6M", "6-9M", "9-12M", "12-18M"],
+    color: ["Gray", "Navy", "Pink"],
+    rating: 4.8,
+    reviews: 58,
+    isNew: false,
+    isSale: true,
+    image: image6,
+    tags: ["leggings", "comfortable", "stretch"]
+  },
+  {
+    id: 19,
+    name: "Cotton Pajama Set",
+    price: 959,
+    originalPrice: null,
+    brand: "MARKS & SPENCER",
+    category: "babygirl-nightwear",
+    gender: "baby-girls",
+    size: ["0-3M", "3-6M", "6-9M", "9-12M"],
+    color: ["White", "Pink"],
+    rating: 4.9,
+    reviews: 44,
+    isNew: true,
+    isSale: false,
+    image: image7,
+    tags: ["nightwear", "soft", "sleepwear"]
+  },
+  {
+    id: 20,
+    name: "Quilted Winter Jacket",
+    price: 1229,
+    originalPrice: 1459,
+    brand: "UNIQLO",
+    category: "babygirl-outerwear",
+    gender: "baby-girls",
+    size: ["0-3M", "3-6M", "6-9M", "9-12M"],
+    color: ["Red", "Navy"],
+    rating: 4.8,
+    reviews: 69,
+    isNew: true,
+    isSale: true,
+    image: image8,
+    tags: ["jacket", "warm", "winter"]
+  },
+  {
+    id: 21,
+    name: "Floral Print Swimsuit",
+    price: 949,
+    originalPrice: 1065,
+    brand: "SPEEDO",
+    category: "babygirl-swimwear",
+    gender: "baby-girls",
+    size: ["0-3M", "3-6M", "6-9M", "9-12M"],
+    color: ["Pink", "Blue"],
+    rating: 4.7,
+    reviews: 36,
+    isNew: false,
+    isSale: true,
+    image: image9,
+    tags: ["swimwear", "beach", "pool"]
+  }
+];
