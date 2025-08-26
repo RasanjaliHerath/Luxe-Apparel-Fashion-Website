@@ -37,8 +37,8 @@ export default function FilterSidebar({
 }) {
   return (
     <div className="lg:w-80 flex-shrink-0">
-      <div className="bg-gray-900 rounded-2xl p-6 shadow-lg sticky top-8">
-        <h3 className="text-lg font-medium text-white mb-6">Categories</h3>
+              <div className="bg-gray-800 rounded-2xl p-6 shadow-lg sticky top-8">
+                  <h3 className="text-lg font-medium text-white mb-6">Categories</h3>
         <div className="space-y-3">
           {categories.map((category) => (
             <button
@@ -46,28 +46,28 @@ export default function FilterSidebar({
               onClick={() => setSelectedCategory(category.id)}
               className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors duration-300 ${
                 selectedCategory === category.id
-                  ? "bg-amber-600/20 text-amber-400 border border-amber-500"
-                  : "hover:bg-gray-800 text-gray-300"
+                  ? "bg-amber-50 text-amber-600 border border-amber-200"
+                  : "hover:bg-gray-50 text-gray-700"
               }`}
             >
               <span className="font-medium">{category.name}</span>
-              <span className="text-sm text-gray-400">({category.count})</span>
+              <span className="text-sm text-gray-500">({category.count})</span>
             </button>
           ))}
         </div>
 
         {/* Material Filter */}
-        <div className="mt-8 pt-8 border-t border-gray-700">
-          <h4 className="font-medium text-white mb-4">Material</h4>
+        <div className="mt-8 pt-8 border-t border-gray-200">
+                      <h4 className="font-medium text-white mb-4">Material</h4>
           <div className="space-y-2">
             {materials.map((material) => (
               <label
                 key={material}
-                className="flex items-center gap-3 cursor-pointer hover:text-amber-400"
+                className="flex items-center gap-3 cursor-pointer hover:text-amber-600"
               >
                 <input
                   type="checkbox"
-                  className="rounded border-gray-600"
+                  className="rounded border-gray-300"
                   checked={selectedMaterials.includes(material)}
                   onChange={(e) => {
                     setSelectedMaterials((prev) =>
@@ -77,24 +77,24 @@ export default function FilterSidebar({
                     );
                   }}
                 />
-                <span className="text-sm text-gray-300">{material}</span>
+                <span className="text-sm">{material}</span>
               </label>
             ))}
           </div>
         </div>
 
         {/* Brand Filter */}
-        <div className="mt-8 pt-8 border-t border-gray-700">
-          <h4 className="font-medium text-white mb-4">Brands</h4>
+        <div className="mt-8 pt-8 border-t border-gray-200">
+                      <h4 className="font-medium text-white mb-4">Brands</h4>
           <div className="space-y-2">
             {brands.map((brand) => (
               <label
                 key={brand}
-                className="flex items-center gap-3 cursor-pointer hover:text-amber-400"
+                className="flex items-center gap-3 cursor-pointer hover:text-amber-600"
               >
                 <input
                   type="checkbox"
-                  className="rounded border-gray-600"
+                  className="rounded border-gray-300"
                   checked={selectedBrands.includes(brand)}
                   onChange={(e) => {
                     setSelectedBrands((prev) =>
@@ -104,7 +104,7 @@ export default function FilterSidebar({
                     );
                   }}
                 />
-                <span className="text-sm text-gray-300">{brand}</span>
+                <span className="text-sm">{brand}</span>
               </label>
             ))}
           </div>

@@ -129,7 +129,7 @@ const MissionContent = ({ activeTab }) => {
           style={{
             fontSize: '4rem',
             fontWeight: 'bold',
-            color: '#1f2937',
+            color: '#ffffff',
             marginBottom: '1rem'
           }}
         >
@@ -138,7 +138,7 @@ const MissionContent = ({ activeTab }) => {
         <p
           style={{
             fontSize: '1.125rem',
-            color: '#6b7280',
+            color: '#d1d5db',
             maxWidth: '600px',
             margin: '0 auto'
           }}

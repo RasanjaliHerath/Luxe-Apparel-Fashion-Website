@@ -7,7 +7,7 @@ import ImageWithFallback from "../../components/ui/ImageWithFallback";
 export default function ProductCard({ product, index, liked, onToggleLike }) {
   return (
     <motion.div
-      className="group bg-gray-900 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden"
+      className="group bg-gray-800 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden"
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -30,7 +30,7 @@ export default function ProductCard({ product, index, liked, onToggleLike }) {
           <Button
             size="icon"
             className={`rounded-full transition-all duration-300 ${
-              liked ? "bg-red-500 hover:bg-red-600 text-white" : "bg-gray-800/90 hover:bg-gray-700 text-white"
+              liked ? "bg-red-500 hover:bg-red-600 text-white" : "bg-white/90 hover:bg-white text-black"
             }`}
             onClick={() => onToggleLike(product.id)}
           >
@@ -41,11 +41,11 @@ export default function ProductCard({ product, index, liked, onToggleLike }) {
 
       <div className="p-6">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium text-gray-400">{product.brand}</span>
+          <span className="text-sm font-medium text-gray-500">{product.brand}</span>
           <div className="flex items-center gap-1">
             <Star className="w-4 h-4 text-amber-400 fill-current" />
-            <span className="text-sm text-gray-300 font-medium">{product.rating}</span>
-            <span className="text-xs text-gray-500">({product.reviews})</span>
+            <span className="text-sm text-gray-600 font-medium">{product.rating}</span>
+            <span className="text-xs text-gray-400">({product.reviews})</span>
           </div>
         </div>
 
@@ -57,13 +57,13 @@ export default function ProductCard({ product, index, liked, onToggleLike }) {
           <div className="flex items-center gap-2">
             <span className="font-medium text-xl text-white">{product.price}</span>
             {product.originalPrice && (
-              <span className="text-gray-500 line-through text-base">
+              <span className="text-gray-400 line-through text-base">
                 {product.originalPrice}
               </span>
             )}
           </div>
           {product.originalPrice && (
-            <span className="text-green-400 text-sm font-medium bg-green-800/40 px-2 py-1 rounded-full">
+            <span className="text-green-600 text-sm font-medium bg-green-50 px-2 py-1 rounded-full">
               Save{" "}
               {Math.round(
                 ((parseFloat(product.originalPrice.slice(1).replace(",", "")) -
@@ -76,13 +76,13 @@ export default function ProductCard({ product, index, liked, onToggleLike }) {
           )}
         </div>
 
-        <div className="flex items-center gap-2 mb-4">
-          <span className="text-sm text-gray-400">Colors:</span>
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-gray-500">Colors:</span>
           <div className="flex gap-2">
             {product.colors.slice(0, 3).map((color, idx) => (
               <div
                 key={idx}
-                className={`w-6 h-6 rounded-full border-2 border-gray-700 ${
+                className={`w-6 h-6 rounded-full border-2 border-gray-200 ${
                   color === "black"
                     ? "bg-black"
                     : color === "brown"
@@ -94,7 +94,7 @@ export default function ProductCard({ product, index, liked, onToggleLike }) {
                     : color === "nude"
                     ? "bg-yellow-100"
                     : color === "white"
-                    ? "bg-gray-200"
+                    ? "bg-white"
                     : color === "gray"
                     ? "bg-gray-500"
                     : color === "tan"
@@ -105,38 +105,39 @@ export default function ProductCard({ product, index, liked, onToggleLike }) {
                     ? "bg-yellow-400"
                     : color === "silver"
                     ? "bg-gray-300"
-                    : "bg-gray-200"
+                    : "bg-white"
                 }`}
               />
             ))}
           </div>
-        </div>
+        
 
         <div style={{
-          display: 'flex',
-          gap: '4px',
-          animation: 'fadeIn 0.3s ease'
-        }}>
-          <button
-            style={{
-              padding: '6px 12px',
-              backgroundColor: '#eb130bff',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-            }}
-            onClick={() => {
-              const phoneNumber = 'YOUR_PHONE_NUMBER'; // e.g., '919876543210'
-              const message = encodeURIComponent('Hello, I want to buy this product.');
-              const url = `https://wa.me/${phoneNumber}?text=${message}`;
-              window.open(url, '_blank');
-            }}
-          >
-            Buy 
-          </button>
-        </div>
+  display: 'flex',
+  gap: '4px',
+  animation: 'fadeIn 0.3s ease'
+}}>
+  <button
+    style={{
+      padding: '6px 12px',
+      backgroundColor: '#eb130bff', // WhatsApp green
+      color: 'white',
+      border: 'none',
+      borderRadius: '4px',
+      cursor: 'pointer',
+      fontWeight: 'bold',
+    }}
+    onClick={() => {
+      const phoneNumber = 'YOUR_PHONE_NUMBER'; // e.g., '919876543210' with country code but no '+'
+      const message = encodeURIComponent('Hello, I want to buy this product.');
+      const url = `https://wa.me/${phoneNumber}?text=${message}`;
+      window.open(url, '_blank');
+    }}
+  >
+    Buy 
+  </button>
+</div>
+</div>
       </div>
     </motion.div>
   );

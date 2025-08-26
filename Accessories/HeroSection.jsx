@@ -25,7 +25,7 @@ export default function HeroSection() {
             <Diamond className="w-5 h-5 text-amber-400" />
             <span className="text-amber-300 font-medium">Luxury Accessories</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium mb-6 text-white">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium mb-6">
             Exquisite Accessories
           </h1>
           <p className="text-xl text-gray-300 leading-relaxed font-normal">

@@ -55,62 +55,62 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="bg-black p-8 rounded-3xl shadow-xl">
-      <h3 className="text-2xl font-medium text-white mb-8">Send us a Message</h3>
+            <div className="bg-gray-800 p-8 rounded-3xl shadow-xl">
+              <h3 className="text-2xl font-medium text-white mb-8">Send us a Message</h3>
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
         <div className="grid md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-gray-300 font-medium mb-2">First Name *</label>
+            <label className="block text-gray-700 font-medium mb-2">First Name *</label>
             <Input
               name="firstName"
               value={formData.firstName}
               onChange={handleChange}
               placeholder="Enter your first name"
-              className="w-full p-4 bg-gray-900 text-white border border-gray-700 rounded-xl focus:border-amber-400 transition-colors"
+              className="w-full p-4 border border-gray-200 rounded-xl focus:border-amber-400 transition-colors"
             />
           </div>
           <div>
-            <label className="block text-gray-300 font-medium mb-2">Last Name *</label>
+            <label className="block text-gray-700 font-medium mb-2">Last Name *</label>
             <Input
               name="lastName"
               value={formData.lastName}
               onChange={handleChange}
               placeholder="Enter your last name"
-              className="w-full p-4 bg-gray-900 text-white border border-gray-700 rounded-xl focus:border-amber-400 transition-colors"
+              className="w-full p-4 border border-gray-200 rounded-xl focus:border-amber-400 transition-colors"
             />
           </div>
         </div>
         <div>
-          <label className="block text-gray-300 font-medium mb-2">Email Address *</label>
+          <label className="block text-gray-700 font-medium mb-2">Email Address *</label>
           <Input
             type="email"
             name="email"
             value={formData.email}
             onChange={handleChange}
             placeholder="Enter your email address"
-            className="w-full p-4 bg-gray-900 text-white border border-gray-700 rounded-xl focus:border-amber-400 transition-colors"
+            className="w-full p-4 border border-gray-200 rounded-xl focus:border-amber-400 transition-colors"
           />
         </div>
         <div>
-          <label className="block text-gray-300 font-medium mb-2">Phone Number</label>
+          <label className="block text-gray-700 font-medium mb-2">Phone Number</label>
           <Input
             type="tel"
             name="phone"
             value={formData.phone}
             onChange={handleChange}
             placeholder="Enter your phone number"
-            className="w-full p-4 bg-gray-900 text-white border border-gray-700 rounded-xl focus:border-amber-400 transition-colors"
+            className="w-full p-4 border border-gray-200 rounded-xl focus:border-amber-400 transition-colors"
           />
         </div>
         <div>
-          <label className="block text-gray-300 font-medium mb-2">How can we help you? *</label>
+          <label className="block text-gray-700 font-medium mb-2">How can we help you? *</label>
           <Textarea
             name="message"
             value={formData.message}
             onChange={handleChange}
             placeholder="Tell us about your inquiry..."
             rows={6}
-            className="w-full p-4 bg-gray-900 text-white border border-gray-700 rounded-xl focus:border-amber-400 transition-colors resize-none"
+            className="w-full p-4 border border-gray-200 rounded-xl focus:border-amber-400 transition-colors resize-none"
           />
         </div>
         <Button

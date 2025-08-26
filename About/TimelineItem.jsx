@@ -5,9 +5,9 @@ const TimelineItem = ({ year, title, description, icon }) => {
     <div style={{
       textAlign: 'center',
       padding: '2rem',
-      background: '#ffffff',
+      background: '#1f2937',
       borderRadius: '16px',
-      border: '1px solid #e5e7eb',
+      border: '1px solid #374151',
       transition: 'all 0.3s ease',
       cursor: 'pointer'
     }}
@@ -39,14 +39,14 @@ const TimelineItem = ({ year, title, description, icon }) => {
       <h5 style={{
         fontSize: '1.25rem',
         fontWeight: '600',
-        color: '#1f2937',
+        color: '#ffffff',
         marginBottom: '0.75rem'
       }}>
         {title}
       </h5>
       <p style={{
         fontSize: '0.875rem',
-        color: '#6b7280',
+        color: '#d1d5db',
         lineHeight: '1.5'
       }}>
         {description}

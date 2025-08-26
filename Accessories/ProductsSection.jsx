@@ -23,19 +23,19 @@ export default function ProductsSection({
     <div className="flex-1">
       {/* Toolbar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
-        <h2 className="text-2xl font-medium text-white">
+        <h2 className="text-2xl font-medium text-black">
           {selectedCategory === "all"
             ? "All Accessories"
             : categories.find((c) => c.id === selectedCategory)?.name}{" "}
-          <span className="text-gray-400 ml-2">({totalFiltered} items)</span>
+          <span className="text-gray-500 ml-2">({totalFiltered} items)</span>
         </h2>
 
         <div className="flex items-center gap-4">
           <Select value={sortBy} onValueChange={setSortBy}>
-            <SelectTrigger className="w-48 text-white border-amber-500 bg-gray-800">
+            <SelectTrigger className="w-48 text-black border-amber-500">
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
-            <SelectContent className="bg-gray-800 text-white">
+            <SelectContent className="bg-amber-500">
               <SelectItem value="featured">Featured</SelectItem>
               <SelectItem value="price-low">Price: Low to High</SelectItem>
               <SelectItem value="price-high">Price: High to Low</SelectItem>
@@ -50,7 +50,7 @@ export default function ProductsSection({
               variant={viewMode === "grid" ? "default" : "ghost"}
               onClick={() => setViewMode("grid")}
               className={`p-2 rounded ${
-                viewMode === "grid" ? "bg-amber-400 text-black" : "bg-gray-900 text-gray-400"
+                viewMode === "grid" ? "bg-amber-400 text-black" : "bg-transparent text-gray-700"
               }`}
             >
               <Grid3X3 className="w-4 h-4" />
@@ -60,7 +60,7 @@ export default function ProductsSection({
               variant={viewMode === "list" ? "default" : "ghost"}
               onClick={() => setViewMode("list")}
               className={`p-2 rounded ${
-                viewMode === "list" ? "bg-amber-400 text-black" : "bg-gray-900 text-gray-400"
+                viewMode === "list" ? "bg-amber-400 text-black" : "bg-transparent text-gray-700"
               }`}
             >
               <List className="w-4 h-4" />

@@ -20,7 +20,7 @@ const faqs = [
 ];
 
 const FAQSection = () => (
-  <section className="py-20 bg-black text-white">
+  <section className="py-20 bg-gray-50">
     <div className="container mx-auto px-4 sm:px-6 lg:px-8">
       <motion.div
         className="text-center mb-16"
@@ -29,7 +29,7 @@ const FAQSection = () => (
         transition={{ duration: 0.8 }}
         viewport={{ once: true }}
       >
-        <h2 className="text-3xl lg:text-4xl font-medium text-white mb-6">
+                        <h2 className="text-3xl lg:text-4xl font-medium text-white mb-6">
           Frequently Asked Questions
         </h2>
         <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
@@ -41,13 +41,13 @@ const FAQSection = () => (
           {faqs.map((faq, index) => (
             <motion.div
               key={index}
-              className="bg-neutral-900 p-8 rounded-2xl shadow-lg"
+              className="bg-gray-800 p-8 rounded-2xl shadow-lg"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <h4 className="text-lg font-medium text-white mb-4">{faq.question}</h4>
+                                <h4 className="text-lg font-medium text-white mb-4">{faq.question}</h4>
               <p className="text-gray-300 leading-relaxed">{faq.answer}</p>
             </motion.div>
           ))}

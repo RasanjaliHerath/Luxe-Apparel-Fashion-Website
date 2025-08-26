@@ -14,7 +14,7 @@ const CTASection = () => {
 
   return (
     <section style={{
-      background: 'linear-gradient(135deg, #f9fafb 0%, #fefce8 100%)',
+      background: 'linear-gradient(135deg, #1f2937 0%, #111827 100%)',
       borderRadius: '24px',
       padding: '4rem',
       textAlign: 'center',
@@ -23,14 +23,14 @@ const CTASection = () => {
       <h3 style={{
         fontSize: '2.5rem',
         fontWeight: 'bold',
-        color: '#1f2937',
+        color: '#ffffff',
         marginBottom: '1rem'
       }}>
         Experience LUXE Today
       </h3>
       <p style={{
         fontSize: '1.125rem',
-        color: '#6b7280',
+        color: '#d1d5db',
         marginBottom: '2rem',
         maxWidth: '600px',
         margin: '0 auto 2rem'

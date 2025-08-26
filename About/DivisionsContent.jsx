@@ -161,10 +161,10 @@ const DivisionsContent = ({ activeTab }) => (
     style={{ display: activeTab === 'divisions' ? 'block' : 'none' }}
   >
     <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-      <h3 style={{ fontSize: '2.5rem', fontWeight: 'bold', color: '#1f2937', marginBottom: '1rem' }}>
+      <h3 style={{ fontSize: '2.5rem', fontWeight: 'bold', color: '#ffffff', marginBottom: '1rem' }}>
         Our Three Pillars of Excellence
       </h3>
-      <p style={{ fontSize: '1.125rem', color: '#6b7280', maxWidth: '800px', margin: '0 auto' }}>
+      <p style={{ fontSize: '1.125rem', color: '#d1d5db', maxWidth: '800px', margin: '0 auto' }}>
         Each division represents our commitment to luxury, quality, and innovation in distinct fashion categories
       </p>
     </div>

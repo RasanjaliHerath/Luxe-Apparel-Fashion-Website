@@ -19,14 +19,14 @@ const TeamContent = ({ activeTab }) => {
         <h3 style={{
           fontSize: '2.5rem',
           fontWeight: 'bold',
-          color: '#1f2937',
+          color: '#ffffff',
           marginBottom: '1rem'
         }}>
           Leadership Team
         </h3>
         <p style={{
           fontSize: '1.125rem',
-          color: '#6b7280',
+          color: '#d1d5db',
           maxWidth: '800px',
           margin: '0 auto'
         }}>

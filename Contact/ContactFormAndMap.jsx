@@ -37,7 +37,7 @@ const ContactFormAndMap = () => {
   ];
 
   return (
-    <section className="py-20 bg-black text-white">
+    <section className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Contact Form */}
@@ -57,14 +57,14 @@ const ContactFormAndMap = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-medium text-white mb-8">
+                            <h3 className="text-2xl font-medium text-white mb-8">
               Visit Our Stores
             </h3>
             <div className="space-y-6">
               {locations.map((location, index) => (
                 <motion.div
                   key={index}
-                  className="bg-neutral-900 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-500"
+                  className="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-500"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -80,44 +80,45 @@ const ContactFormAndMap = () => {
                   </h4>
                   <div className="space-y-3 text-gray-300">
                     <div className="flex items-start gap-3">
-                      <MapPin className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
+                      <MapPin className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
                       <span>{location.address}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Phone className="w-5 h-5 text-amber-500" />
+                      <Phone className="w-5 h-5 text-amber-600" />
                       <a
                         href={`tel:${location.phone}`}
-                        className="hover:text-amber-400 transition-colors"
+                        className="hover:text-amber-600 transition-colors"
                       >
                         {location.phone}
                       </a>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Mail className="w-5 h-5 text-amber-500" />
+                      <Mail className="w-5 h-5 text-amber-600" />
                       <a
                         href={`mailto:${location.email}`}
-                        className="hover:text-amber-400 transition-colors"
+                        className="hover:text-amber-600 transition-colors"
                       >
                         {location.email}
                       </a>
                     </div>
                     <div className="flex items-start gap-3">
-                      <Clock className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
+                      <Clock className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
                       <span>{location.hours}</span>
                     </div>
                   </div>
-                  <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.address)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button
-                      variant="outline"
-                      className="w-full mt-6 border-2 border-gray-700 text-white hover:border-amber-400 hover:bg-amber-500/10 py-3 rounded-xl transition-all duration-300"
-                    >
-                      Get Directions
-                    </Button>
-                  </a>
+                 <a
+  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.address)}`}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <Button
+    variant="outline"
+    className="w-full mt-6 border-2 text-white border-amber-400 hover:border-white hover:bg-amber-400 py-3 rounded-xl transition-all duration-300"
+  >
+    Get Directions
+  </Button>
+</a>
+
                 </motion.div>
               ))}
             </div>

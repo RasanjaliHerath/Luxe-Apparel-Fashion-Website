@@ -17,14 +17,14 @@ const StoryContent = ({ activeTab }) => {
           <h3 style={{
             fontSize: '2.5rem',
             fontWeight: 'bold',
-            color: '#1f2937',
+            color: '#ffffff',
             marginBottom: '2rem'
           }}>
             A Legacy of Excellence
           </h3>
           <p style={{
             fontSize: '1.125rem',
-            color: '#4b5563',
+            color: '#d1d5db',
             lineHeight: '1.8',
             marginBottom: '2rem'
           }}>
@@ -35,7 +35,7 @@ const StoryContent = ({ activeTab }) => {
           </p>
           <p style={{
             fontSize: '1.125rem',
-            color: '#4b5563',
+            color: '#d1d5db',
             lineHeight: '1.8'
           }}>
             Our commitment to craftsmanship, sustainability, and innovation has made us a 
