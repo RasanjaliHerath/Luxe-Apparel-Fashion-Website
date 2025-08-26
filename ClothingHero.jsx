@@ -1,5 +1,6 @@
 import React from 'react';
-import { clothingProducts, categories, brands } from './ClothingData';
+import bgImage from '../assets/clothing.webp';
+
 
 const ClothingHero = ({ visibleSections, scrollY }) => {
   return (
@@ -49,18 +50,18 @@ const ClothingHero = ({ visibleSections, scrollY }) => {
         }
       `}</style>
 
-      <div 
+     <div
         style={{
           position: 'absolute',
           top: 0,
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundImage: 'url("https://images.pexels.com/photos/9218520/pexels-photo-9218520.jpeg")',
+          backgroundImage: `url(${bgImage})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           opacity: 0.4,
-          transform: `translateY(${scrollY * 0.3}px)`
+         
         }}
       />
       <div style={{
@@ -69,7 +70,7 @@ const ClothingHero = ({ visibleSections, scrollY }) => {
         left: 0,
         right: 0,
         bottom: 0,
-        background: 'linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%)'
+       
       }} />
       
       {/* Floating Elements */}
@@ -148,21 +149,21 @@ const ClothingHero = ({ visibleSections, scrollY }) => {
             maxWidth: '500px',
             lineHeight: '1.6'
           }}>
-            Discover exceptional pieces that define sophistication and style. 
-            From everyday elegance to statement fashion.
+           Discover our complete fashion collections for Women, Men, Kids, and Unisex styles. From casual wear to formal attire, find your perfect look.
+
           </p>
           <div style={{ display: 'flex', alignItems: 'center', gap: '32px', marginBottom: '32px' }}>
             <div style={{ color: '#f59e0b' }}>
-              <span style={{ fontSize: '2rem', fontWeight: 'bold' }}>{clothingProducts.length}</span>
-              <span style={{ display: 'block', fontSize: '0.875rem', color: '#d1d5db' }}>Premium Pieces</span>
+              <span style={{ fontSize: '2rem', fontWeight: 'bold' }}>4</span>
+              <span style={{ display: 'block', fontSize: '0.875rem', color: '#d1d5db' }}>Main Categories</span>
             </div>
             <div style={{ color: '#f59e0b' }}>
-              <span style={{ fontSize: '2rem', fontWeight: 'bold' }}>{brands.length}</span>
-              <span style={{ display: 'block', fontSize: '0.875rem', color: '#d1d5db' }}>Luxury Brands</span>
+              <span style={{ fontSize: '2rem', fontWeight: 'bold' }}>50+</span>
+              <span style={{ display: 'block', fontSize: '0.875rem', color: '#d1d5db' }}>Subcategories</span>
             </div>
             <div style={{ color: '#f59e0b' }}>
-              <span style={{ fontSize: '2rem', fontWeight: 'bold' }}>{categories.length - 1}</span>
-              <span style={{ display: 'block', fontSize: '0.875rem', color: '#d1d5db' }}>Categories</span>
+              <span style={{ fontSize: '2rem', fontWeight: 'bold' }}>1000+</span>
+              <span style={{ display: 'block', fontSize: '0.875rem', color: '#d1d5db' }}>Products</span>
             </div>
           </div>
           <button 

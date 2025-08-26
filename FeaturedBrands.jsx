@@ -1,6 +1,5 @@
 import React from "react";
 
-// Import your brand logo images in WebP format (place webp files inside src/assets/logos/)
 import ZaraLogo from '../assets/logos/ZARA.webp';
 import HMLogo from '../assets/logos/H&M.webp';
 import UniqloLogo from '../assets/logos/UNIQLO.webp';
@@ -26,7 +25,6 @@ import NIKELogo from '../assets/logos/NIKE.webp';
 import TCLogo from '../assets/logos/T&C.webp';
 import ADIDASLogo from '../assets/logos/ADIDAS.webp';
 
-// Featured brands list with WebP logos
 export const featuredBrands = [
   { logo: ZaraLogo, name: "ZARA" },
   { logo: HMLogo, name: "H&M" },
@@ -56,13 +54,13 @@ export const featuredBrands = [
 
 const FeaturedBrands = () => {
   return (
-    <section className="py-16 bg-luxury-beige/30">
+    <section className="py-16 bg-[#F5F1EC]/30">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <h2 className="text-sm font-bold text-luxury-black/60 uppercase tracking-[0.2em] mb-4">
+          <h2 className="text-sm font-bold text-[#000000]/60 uppercase tracking-[0.2em] mb-4">
             Featured Brands
           </h2>
-          <p className="text-2xl font-light text-luxury-black">
+          <p className="text-2xl font-light text-[#000000]">
             Curated partnerships with luxury leaders
           </p>
         </div>
@@ -70,14 +68,14 @@ const FeaturedBrands = () => {
         <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center">
           {featuredBrands.map((brand, index) => (
             <div key={index} className="text-center group cursor-pointer">
-              <div className="w-20 h-20 mx-auto bg-luxury-white rounded-2xl border border-luxury-beige-dark flex items-center justify-center mb-3 group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
+              <div className="w-20 h-20 mx-auto bg-white rounded-2xl border border-[#CFAF80] flex items-center justify-center mb-3 group-hover:scale-110 group-hover:shadow-lg group-hover:border-[#B8835E] transition-all duration-300">
                 <img
                   src={brand.logo}
                   alt={`${brand.name} logo`}
                   className="max-w-full max-h-full object-contain"
                 />
               </div>
-              <p className="text-sm font-medium text-luxury-black/70 group-hover:text-luxury-gold transition-colors duration-300">
+              <p className="text-sm font-medium text-[#000000]/70 group-hover:text-[#CFAF80] transition-colors duration-300">
                 {brand.name}
               </p>
             </div>
