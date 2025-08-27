@@ -17,11 +17,8 @@ export const beltsproducts = [
     price: "Rs.120000",
     image: image1,
     category: "belts",
-    rating: 4.9,
-    reviews: 110,
     brand: "Hermès",
-    colors: ["brown", "black"],
-    material: ["Leather"]
+    stock: "In Stock"
   },
   {
     id: 41,

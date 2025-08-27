@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import FilterSidebar from "../components/Accessories/FilterSidebar";
 import HeroSection from "../components/Accessories/HeroSection";
 import ProductsSection from "../components/Accessories/ProductsSection";
-
-import { products } from "../components/Accessories/AccoessoriesData";
+import { useMemo } from "react";
 
 const categories = [
   { id: "all", name: "All Accessories", count: 49 },
@@ -15,7 +14,6 @@ const categories = [
 ];
 
 const AccessoriesPage = () => {
-
   const [viewMode, setViewMode] = useState("grid");
   const [likedProducts, setLikedProducts] = useState({});
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -23,6 +21,7 @@ const AccessoriesPage = () => {
   const [selectedMaterials, setSelectedMaterials] = useState([]);
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [visibleCount, setVisibleCount] = useState(6);
+  const [products, setProducts] = useState([]);
 
   const mainContentRef = useRef(null);
   const didMount = useRef(false);
@@ -32,6 +31,20 @@ const AccessoriesPage = () => {
     selectedBrands: [],
     sortBy: "featured"
   });
+
+  // Fetch products from accessories.php API
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const res = await fetch("http://localhost/fa_web/accessories.php");
+        const data = await res.json();
+        setProducts(data);
+      } catch (err) {
+        console.error("Fetch products error:", err);
+      }
+    };
+    fetchProducts();
+  }, []);
 
   useEffect(() => {
     if (!didMount.current) {
@@ -44,7 +57,6 @@ const AccessoriesPage = () => {
       };
       return;
     }
-    // Only scroll if a filter value actually changed (not on first mount)
     const prev = prevFilters.current;
     const changed =
       prev.selectedCategory !== selectedCategory ||
@@ -64,7 +76,6 @@ const AccessoriesPage = () => {
     }
   }, [selectedCategory, selectedMaterials, selectedBrands, sortBy]);
 
-  // Always reset visibleCount to 6 when filters change
   useEffect(() => {
     setVisibleCount(6);
   }, [selectedCategory, selectedMaterials, selectedBrands, sortBy]);
@@ -93,10 +104,7 @@ const AccessoriesPage = () => {
     );
   }
 
-  // For Load More: only show up to visibleCount
-  const visibleProducts = filteredProducts.slice(0, visibleCount);
-
-  // Sorting
+  // ✅ Sorting before slicing
   switch (sortBy) {
     case "price-low":
       filteredProducts = filteredProducts
@@ -129,8 +137,9 @@ const AccessoriesPage = () => {
         .sort((a, b) => b.rating - a.rating);
       break;
     default:
-    // featured or default sorting - no action needed
   }
+
+  const visibleProducts = filteredProducts.slice(0, visibleCount);
 
   const toggleLike = (productId) => {
     setLikedProducts((prev) => ({
