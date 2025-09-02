@@ -39,21 +39,74 @@ export const getColorStyle = (color) => {
 };
 
 export const getFilteredProducts = (products, filters) => {
-  return products.filter(product => {
-    const matchesCategory = filters.selectedCategory === 'all' || product.category === filters.selectedCategory;
-    const matchesBrand = filters.selectedBrand === 'all' || product.brand.toLowerCase() === filters.selectedBrand.toLowerCase();
-    const matchesSize = filters.selectedSize === 'all' || product.size.includes(filters.selectedSize);
-    const matchesColor = filters.selectedColor === 'all' || product.color.some(color => 
-      color.toLowerCase().includes(filters.selectedColor.toLowerCase())
-    );
-    const matchesSearch = product.name.toLowerCase().includes(filters.searchQuery.toLowerCase()) ||
-                         product.tags.some(tag => tag.toLowerCase().includes(filters.searchQuery.toLowerCase()));
-    const matchesPrice = product.price >= filters.priceRange[0] && product.price <= filters.priceRange[1];
+  const query = filters.searchQuery?.toLowerCase() || '';
 
-    return matchesCategory  && matchesBrand && matchesSize && 
-           matchesColor && matchesSearch && matchesPrice;
-  });
+  return products
+    .filter((product) => {
+      const name = product.name?.toLowerCase() || '';
+      const category = product.category?.toLowerCase() || '';
+      const label = product.label?.toLowerCase() || '';
+
+      const matchesCategory =
+        filters.selectedCategory === 'all' ||
+        (product.category &&
+          product.category.toLowerCase() === filters.selectedCategory.toLowerCase());
+
+      const matchesBrand =
+        filters.selectedBrand === 'all' ||
+        (product.brand &&
+          product.brand.toLowerCase() === filters.selectedBrand.toLowerCase());
+
+      const matchesSize =
+        filters.selectedSize === 'all' ||
+        (Array.isArray(product.size) &&
+          product.size.some(
+            (s) => s.toLowerCase() === filters.selectedSize.toLowerCase()
+          ));
+
+      const matchesColor =
+        filters.selectedColor === 'all' ||
+        (Array.isArray(product.color) &&
+          product.color.some(
+            (c) => c.toLowerCase() === filters.selectedColor.toLowerCase()
+          ));
+
+      const matchesPrice =
+        product.price >= filters.priceRange[0] &&
+        product.price <= filters.priceRange[1];
+
+      // ✅ keep all products, but mark if they "match search"
+      const matchesSearch =
+        !query ||
+        name.includes(query) ||
+        category.includes(query) ||
+        label.includes(query);
+
+      // include everything, but later we’ll sort so matches come first
+      return matchesCategory && matchesBrand && matchesSize && matchesColor && matchesPrice;
+    })
+    .sort((a, b) => {
+      const aName = a.name?.toLowerCase() || '';
+      const aCategory = a.category?.toLowerCase() || '';
+      const aLabel = a.label?.toLowerCase() || '';
+      const aMatches =
+        !query || aName.includes(query) || aCategory.includes(query) || aLabel.includes(query);
+
+      const bName = b.name?.toLowerCase() || '';
+      const bCategory = b.category?.toLowerCase() || '';
+      const bLabel = b.label?.toLowerCase() || '';
+      const bMatches =
+        !query || bName.includes(query) || bCategory.includes(query) || bLabel.includes(query);
+
+      // ✅ put matches first
+      if (aMatches && !bMatches) return -1;
+      if (!aMatches && bMatches) return 1;
+      return 0;
+    });
 };
+
+
+
 
 export const getSortedProducts = (products, sortBy) => {
   return [...products].sort((a, b) => {

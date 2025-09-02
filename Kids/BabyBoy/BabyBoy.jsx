@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BabyBoyApparel } from '../BabyBoyApparel.jsx';
 import { clothingProducts, getFilteredProducts, getSortedProducts } from './ClothingData.jsx';
-import ClothingFilters from './ClothingFilters.jsx';
+import ClothingFilters from '../ClothingFilters.jsx';
 import ClothingQuickNav from './ClothingQuickNav.jsx';
 import ProductCard from './ProductCard.jsx';
 import ProductListItem from './ProductListItem.jsx';
