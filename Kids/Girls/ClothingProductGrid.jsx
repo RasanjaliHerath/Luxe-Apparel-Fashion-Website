@@ -1,4 +1,4 @@
-import ProductCard from './ProductCard';
+import ProductCard from '../ProductCard';
 import ProductListItem from './ProductListItem';
 
 
@@ -160,41 +160,45 @@ console.log('currentPage:', currentPage, 'totalPages:', totalPages);
           cursor: not-allowed;
         }
       `}</style>
-      {viewMode === 'grid' ? (
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-          gap: '32px' 
-        }}>
-          {paginatedProducts.map(product => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              visibleSections={visibleSections}
-              hoveredProduct={hoveredProduct}
-              setHoveredProduct={setHoveredProduct}
-              likedProducts={likedProducts}
-              addToCart={addToCart}
-              toggleLike={toggleLike}
-            />
-          ))}
-        </div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          {paginatedProducts.map(product => (
-            <ProductListItem
-              key={product.id}
-              product={product}
-              visibleSections={visibleSections}
-              hoveredProduct={hoveredProduct}
-              setHoveredProduct={setHoveredProduct}
-              likedProducts={likedProducts}
-              addToCart={addToCart}
-              toggleLike={toggleLike}
-            />
-          ))}
-        </div>
-      )}
+    {viewMode === 'grid' ? (
+  <div
+    style={{
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 320px))', // fixed max card width
+      gap: '32px',
+      justifyContent: 'center', // keeps single item centered
+    }}
+  >
+    {paginatedProducts.map((product) => (
+      <ProductCard
+        key={product.id}
+        product={product}
+        visibleSections={visibleSections}
+        hoveredProduct={hoveredProduct}
+        setHoveredProduct={setHoveredProduct}
+        likedProducts={likedProducts}
+        addToCart={addToCart}
+        toggleLike={toggleLike}
+      />
+    ))}
+  </div>
+) : (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    {paginatedProducts.map((product) => (
+      <ProductListItem
+        key={product.id}
+        product={product}
+        visibleSections={visibleSections}
+        hoveredProduct={hoveredProduct}
+        setHoveredProduct={setHoveredProduct}
+        likedProducts={likedProducts}
+        addToCart={addToCart}
+        toggleLike={toggleLike}
+      />
+    ))}
+  </div>
+)}
+
 
       {/* Pagination */}
       {totalPages > 1 && (
@@ -227,27 +231,7 @@ console.log('currentPage:', currentPage, 'totalPages:', totalPages);
         </div>
       )}
 
-      {/* Load More Button */}
-      {/* <div style={{ textAlign: 'center', marginTop: '48px' }}>
-        <button 
-          className="luxury-button"
-          style={{
-            background: 'transparent',
-            border: '2px solid #f59e0b',
-            color: '#f59e0b'
-          }}
-          onMouseOver={(e) => {
-            e.target.style.background = '#f59e0b';
-            e.target.style.color = '#000';
-          }}
-          onMouseOut={(e) => {
-            e.target.style.background = 'transparent';
-            e.target.style.color = '#f59e0b';
-          }}
-        >
-          View More Collections
-        </button>
-      </div> */}
+    
     </section>
   );
 };

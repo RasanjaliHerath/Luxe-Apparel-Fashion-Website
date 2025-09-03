@@ -144,7 +144,7 @@ const ClothingFilters = ({
             gap: '16px', 
             flex: 1 
           }}>
-            <div style={{ position: 'relative', flex: 1, maxWidth: '400px' }}>
+            {/* <div style={{ position: 'relative', flex: 1, maxWidth: '400px' }}>
               <span style={{
                 position: 'absolute',
                 left: '12px',
@@ -160,7 +160,7 @@ const ClothingFilters = ({
                 className="luxury-input"
                 style={{ paddingLeft: '40px' }}
               />
-            </div>
+            </div> */}
             
             <button
               onClick={() => setShowFilters(!showFilters)}
@@ -247,7 +247,7 @@ const ClothingFilters = ({
               </div> */}
 
               {/* Brand Filter */}
-              <div>
+              {/* <div>
                 <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Brand</h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '180px', overflowY: 'auto' }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
@@ -275,10 +275,10 @@ const ClothingFilters = ({
                     </label>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
               {/* Size Filter */}
-              <div>
+              {/* <div>
                 <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Size</h3>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
                   {sizes.slice(0, 12).map(size => (
@@ -292,10 +292,10 @@ const ClothingFilters = ({
                     </button>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
               {/* Color Filter */}
-              <div>
+              {/* <div>
                 <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Color</h3>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
                   {colors.slice(0, 9).map(color => (
@@ -326,7 +326,7 @@ const ClothingFilters = ({
                     </button>
                   ))}
                 </div>
-              </div>
+              </div> */}
             </div>
 
             {/* Price Range */}

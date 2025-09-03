@@ -1,8 +1,23 @@
-import React from 'react';
-import { categories } from './ClothingData';
+import React, { useMemo } from 'react';
 
+const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCategory, products }) => {
+  // 🔥 Build categories dynamically from product data
+  const categories = useMemo(() => {
+    if (!products || products.length === 0) return [];
 
-const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCategory }) => {
+    const counts = products.reduce((acc, product) => {
+      const cat = product.category || "Other";
+      acc[cat] = (acc[cat] || 0) + 1;
+      return acc;
+    }, {});
+
+    return Object.entries(counts).map(([label, count]) => ({
+      value: label.toLowerCase().replace(/\s/g, ""), // e.g. "Baby Girl" → "babygirl"
+      label,
+      count,
+    }));
+  }, [products]);
+
   return (
     <section style={{ padding: '48px 0', background: 'linear-gradient(90deg, #f9fafb 0%, #fefce8 100%)' }}>
       <style>{`
@@ -63,7 +78,7 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
             Shop by Category
           </h2>
 
-          {/* Scrollable horizontal flex container with visible scrollbar */}
+          {/* Dynamic quick nav */}
           <div
             style={{
               display: 'flex',
@@ -74,7 +89,7 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
               paddingBottom: '8px',
             }}
           >
-            {categories.slice(1).map((category, index) => (
+            {categories.map((category, index) => (
               <button
                 key={category.value}
                 className={`filter-tag ${selectedCategory === category.value ? 'active' : ''}`}

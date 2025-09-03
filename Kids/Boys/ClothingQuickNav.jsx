@@ -137,7 +137,7 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
           flex: 0 0 auto;
           width: 120px;
           padding: 16px;
-          background: #ee6b1ebb;
+          background: #fffcfbfd;
           color: #04021dff;
           border: 2px solid transparent;
           border-radius: 8px;

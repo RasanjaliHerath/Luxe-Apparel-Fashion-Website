@@ -60,14 +60,23 @@ const ProductListItem = ({ product, addToCart }) => {
         }
       `}</style>
 
-      {/* Product Image + Labels */}
-      <div className="w-1/3 relative">
-       <img
-  src={imageURL}
-  alt={product.name}
-  className="w-full h-40 md:h-48 lg:h-56 object-contain bg-white"
-/>
+{/* Product Image + Labels */}
+<div className="
+  w-1/4 
+  relative flex items-center justify-center 
+  bg-white overflow-hidden 
+  aspect-[3/4]   /* default (mobile: taller) */
+  md:aspect-[2/3] /* medium screens: a bit shorter */
+  lg:aspect-[3/5] /* large screens: reduce height */
+  xl:aspect-[1/1] /* extra large screens: square */
+">
+  <img
+    src={imageURL}
+    alt={product.name}
+    className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+  />
 
+        {/* Labels */}
         <div className="absolute top-2 left-2 flex flex-col gap-1">
           {productLabel === "new" && (
             <span className="badge badge-new">NEW</span>
