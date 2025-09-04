@@ -147,16 +147,16 @@ const ProductCard = ({
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '18px', fontWeight: 'bold', color: '#1f2937' }}>Rs.{price}</span>
+            <span style={{ fontSize: '18px', fontWeight: 'bold', color: '#1f2937' }}>Rs.{price}.00</span>
             {originalPrice && (
               <span style={{ fontSize: '14px', color: '#6b7280', textDecoration: 'line-through' }}>
-                Rs.{originalPrice}
+                Rs.{originalPrice}.00
               </span>
             )}
           </div>
           {originalPrice && (
             <span style={{ fontSize: '14px', color: '#10b981', fontWeight: '500' }}>
-              Save Rs.{originalPrice - price}
+              Save Rs.{originalPrice - price}.00
             </span>
           )}
         </div>

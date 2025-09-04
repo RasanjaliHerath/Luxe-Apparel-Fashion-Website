@@ -1,22 +1,15 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 
-const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCategory, products }) => {
-  // 🔥 Build categories dynamically from product data
-  const categories = useMemo(() => {
-    if (!products || products.length === 0) return [];
+const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCategory }) => {
+  const [subcategories, setSubcategories] = useState([]);
 
-    const counts = products.reduce((acc, product) => {
-      const cat = product.category || "Other";
-      acc[cat] = (acc[cat] || 0) + 1;
-      return acc;
-    }, {});
-
-    return Object.entries(counts).map(([label, count]) => ({
-      value: label.toLowerCase().replace(/\s/g, ""), // e.g. "Baby Girl" → "babygirl"
-      label,
-      count,
-    }));
-  }, [products]);
+  // ✅ Fetch subcategories dynamically from PHP
+  useEffect(() => {
+    fetch("http://localhost/fa_web/KidsClothing.php?mode=categories")
+      .then(res => res.json())
+      .then(data => setSubcategories(data))
+      .catch(err => console.error("Error fetching categories:", err));
+  }, []);
 
   return (
     <section style={{ padding: '48px 0', background: 'linear-gradient(90deg, #f9fafb 0%, #fefce8 100%)' }}>
@@ -89,21 +82,21 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
               paddingBottom: '8px',
             }}
           >
-            {categories.map((category, index) => (
+            {subcategories.map((sub, index) => (
               <button
-                key={category.value}
-                className={`filter-tag ${selectedCategory === category.value ? 'active' : ''}`}
+                key={sub.value}
+                className={`filter-tag ${selectedCategory === sub.value ? 'active' : ''}`}
                 onClick={() => {
-                  setSelectedCategory(category.value);
+                  setSelectedCategory(sub.value);
                   document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
                 }}
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '4px' }}>
-                  {category.count}
+                  {sub.count}
                 </div>
                 <div style={{ fontSize: '0.75rem', fontWeight: '600' }}>
-                  {category.label}
+                  {sub.label}
                 </div>
               </button>
             ))}
