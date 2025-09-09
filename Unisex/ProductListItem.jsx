@@ -1,162 +1,158 @@
-import React from 'react';
-import { getColorStyle } from './ClothingData';
+import React from "react";
 
-const ProductListItem = ({
-  product,
-  index = 0,
-  visibleSections = new Set(['products']),
-  hoveredProduct = null,
-  setHoveredProduct = () => {},
-  likedProducts = new Set(),
-  toggleLike = () => {},
-  addToCart = () => {}
-}) => {
-  // Ensure likedProducts is always a Set
-  const safeLikedProducts = likedProducts instanceof Set ? likedProducts : new Set();
+const ProductListItem = ({ product, addToCart }) => {
+  // Fix image URL
+  const baseURL = "http://localhost/fa_web/";
+  const imageURL = product.image?.startsWith("http")
+    ? product.image
+    : `${baseURL}${product.image}`;
+
+  // Normalize label
+  const productLabel = product.label ? product.label.toLowerCase() : null;
+
+  // Ensure price values
+  const price = Number(product.price) || 0;
+  const originalPrice =
+    product.originalprice && Number(product.originalprice) > 0
+      ? Number(product.originalprice)
+      : null;
 
   return (
-    <div
-      key={product.id}
-      className={`product-card ${visibleSections.has('products') ? 'animate-slideInLeft' : ''}`}
-      style={{ 
-        opacity: 1,
-        animationDelay: `${index * 100}ms`,
-        transform: 'none',
-        display: 'flex',
-        cursor: 'pointer',
-        background: 'white',
-        borderRadius: '16px',
-        boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-        overflow: 'hidden'
-      }}
-      onMouseEnter={() => setHoveredProduct(product.id)}
-      onMouseLeave={() => setHoveredProduct(null)}
-    >
-      {/* Product Image */}
-      <div style={{ position: 'relative', width: '200px', height: '200px', flexShrink: 0, overflow: 'hidden' }}>
-        <img
-          src={product.image}
-          alt={product.name}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.7s ease' }}
-          onMouseOver={(e) => e.target.style.transform = 'scale(1.1)'}
-          onMouseOut={(e) => e.target.style.transform = 'scale(1)'}
-        />
-        <div style={{ position: 'absolute', top: '8px', left: '8px', display: 'flex', flexDirection: 'column', gap: '4px', zIndex: 2 }}>
-          {product.isNew && (
-            <span className="badge badge-new" style={{ background: '#10b981', color: 'white', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 600, textTransform: 'uppercase' }}>NEW</span>
+    <div className="flex bg-white shadow-md rounded-lg overflow-hidden mb-4 hover:scale-[1.01] transition">
+      <style>{`
+        .badge {
+          padding: 4px 12px;
+          border-radius: 20px;
+          font-size: 12px;
+          font-weight: 600;
+          text-transform: uppercase;
+        }
+        .badge-new {
+          background: #10b981;
+          color: white;
+        }
+        .badge-sale {
+          background: #ef4444;
+          color: white;
+        }
+        .badge-brand {
+          background: #e5e7eb;
+          color: #374151;
+        }
+        .badge-stock {
+          font-size: 12px;
+          font-weight: 600;
+          padding: 2px 8px;
+          border-radius: 8px;
+          text-transform: capitalize;
+        }
+        .stock-in {
+          background: #d1fae5;
+          color: #065f46;
+        }
+        .stock-low {
+          background: #fef3c7;
+          color: #92400e;
+        }
+        .stock-out {
+          background: #fee2e2;
+          color: #991b1b;
+        }
+      `}</style>
+
+{/* Product Image + Labels */}
+<div className="
+  w-1/4 
+  relative flex items-center justify-center 
+  bg-white overflow-hidden 
+  aspect-[3/4]   /* default (mobile: taller) */
+  md:aspect-[2/3] /* medium screens: a bit shorter */
+  lg:aspect-[3/5] /* large screens: reduce height */
+  xl:aspect-[1/1] /* extra large screens: square */
+">
+  <img
+    src={imageURL}
+    alt={product.name}
+    className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+  />
+
+
+
+
+
+
+        {/* Labels */}
+        <div className="absolute top-2 left-2 flex flex-col gap-1">
+          {productLabel === "new" && (
+            <span className="badge badge-new">NEW</span>
           )}
-          {product.isSale && (
-            <span className="badge badge-sale" style={{ background: '#ef4444', color: 'white', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 600, textTransform: 'uppercase' }}>SALE</span>
+          {productLabel === "sale" && (
+            <span className="badge badge-sale">SALE</span>
           )}
         </div>
-        {/* Overlay Actions */}
-        <div className="overlay" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', opacity: 1 }}>
-          <button 
-            className="icon-button"
-            onClick={() => toggleLike(product.id)}
-            title="Add to Wishlist"
-            style={{ background: safeLikedProducts.has(product.id) ? '#ef4444' : 'rgba(255, 255, 255, 0.9)', color: safeLikedProducts.has(product.id) ? 'white' : '#374151' }}
-          >
-            ❤️
-          </button>
-        </div>
-        {/* Quick Size Selector */}
-        {hoveredProduct === product.id && (
-          <div className="animate-fadeInUp" style={{ position: 'absolute', bottom: '12px', left: '12px', right: '12px' }}>
-            <div style={{ background: 'rgba(255, 255, 255, 0.9)', backdropFilter: 'blur(10px)', borderRadius: '8px', padding: '8px' }}>
-              <div style={{ fontSize: '12px', color: '#6b7280', marginBottom: '4px' }}>Quick Size:</div>
-              <div style={{ display: 'flex', gap: '4px' }}>
-                {product.size.slice(0, 4).map(size => (
-                  <button key={size} style={{ padding: '4px 8px', fontSize: '12px', background: '#e5e7eb', border: 'none', borderRadius: '4px', cursor: 'pointer', transition: 'all 0.2s ease' }}
-                    onMouseOver={(e) => { e.target.style.background = '#f59e0b'; e.target.style.color = '#000'; }}
-                    onMouseOut={(e) => { e.target.style.background = '#e5e7eb'; e.target.style.color = '#374151'; }}
-                  >{size}</button>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* Product Details */}
-      <div style={{ flex: 1, padding: '24px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <div style={{ flex: 1 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+      {/* Product Info */}
+      <div className="w-2/3 p-4 flex flex-col justify-between">
+        <div>
+          {/* Brand + Stock */}
+          <div className="flex justify-between items-center mb-2">
+            {product.brand && (
               <span className="badge badge-brand">{product.brand}</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <span style={{ color: '#f59e0b' }}>⭐</span>
-                <span style={{ fontSize: '14px', color: '#6b7280' }}>{product.rating}</span>
-                <span style={{ fontSize: '12px', color: '#9ca3af' }}>({product.reviews} reviews)</span>
-              </div>
-            </div>
-
-            <h3
-              style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#1f2937', marginBottom: '8px', transition: 'color 0.3s ease', cursor: 'pointer' }}
-              onMouseOver={(e) => e.target.style.color = '#f59e0b'}
-              onMouseOut={(e) => e.target.style.color = '#1f2937'}
-            >
-              {product.name}
-            </h3>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '24px', marginBottom: '16px' }}>
-              <div>
-                <span style={{ fontSize: '14px', color: '#6b7280' }}>Sizes: </span>
-                <span style={{ fontSize: '14px', color: '#1f2937' }}>{product.size.join(', ')}</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '14px', color: '#6b7280' }}>Colors:</span>
-                <div style={{ display: 'flex', gap: '4px' }}>
-                  {product.color.slice(0, 3).map((color, i) => (
-                    <div key={i} style={{ width: '16px', height: '16px', borderRadius: '50%', border: '1px solid #d1d5db', backgroundColor: getColorStyle(color) }} />
-                  ))}
-                  {product.color.length > 3 && (
-                    <span style={{ fontSize: '12px', color: '#6b7280' }}>+{product.color.length - 3}</span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
-              {product.tags?.map(tag => (
-                <span key={tag} className="badge" style={{ background: '#f3f4f6', color: '#6b7280' }}>
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div style={{ textAlign: 'right', marginLeft: '24px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-              <div>
-                {product.originalPrice && (
-                  <div style={{ fontSize: '18px', color: '#6b7280', textDecoration: 'line-through' }}>
-                    Rs.{product.originalPrice}
-                  </div>
-                )}
-                <div style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1f2937' }}>
-                  Rs.{product.price}
-                </div>
-                {product.originalPrice && (
-                  <div style={{ fontSize: '14px', color: '#10b981', fontWeight: '500' }}>
-                    Save Rs.{product.originalPrice - product.price}
-                  </div>
-                )}
-              </div>
-            </div>
-            <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
-              <button
-                style={{ padding: '6px 12px', backgroundColor: '#eb130bff', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
-                onClick={() => {
-                  const phoneNumber = 'YOUR_PHONE_NUMBER';
-                  const message = encodeURIComponent('Hello, I want to buy this product.');
-                  const url = `https://wa.me/${phoneNumber}?text=${message}`;
-                  window.open(url, '_blank');
-                }}
+            )}
+            {product.stock && (
+              <span
+                className={`badge-stock ${
+                  product.stock === "In Stock"
+                    ? "stock-in"
+                    : product.stock === "Low Stock"
+                    ? "stock-low"
+                    : "stock-out"
+                }`}
               >
-                Buy
-              </button>
-            </div>
+                {product.stock}
+              </span>
+            )}
           </div>
+
+          {/* Product Name */}
+          <h2 className="text-lg font-semibold text-gray-900 mb-2 hover:text-yellow-500 transition cursor-pointer">
+            {product.name}
+          </h2>
+
+          {/* Price Section */}
+          <div className="flex items-center gap-3 mb-2">
+            <span className="text-lg font-bold text-gray-900">
+              Rs.{price}
+            </span>
+            {originalPrice && (
+              <>
+                <span className="text-sm line-through text-gray-500">
+                  Rs.{originalPrice}
+                </span>
+                <span className="text-sm text-green-600 font-medium">
+                  Save Rs.{originalPrice - price}
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Buy Button */}
+        <div className="mt-3">
+          <button
+            onClick={() => {
+              const phoneNumber = "YOUR_PHONE_NUMBER";
+              const message = encodeURIComponent(
+                `Hello, I want to buy this product: ${product.name}`
+              );
+              const url = `https://wa.me/${phoneNumber}?text=${message}`;
+              window.open(url, "_blank");
+            }}
+            className="px-4 py-2 bg-red-600 text-white text-sm font-semibold rounded hover:bg-red-700 transition"
+          >
+            Buy
+          </button>
         </div>
       </div>
     </div>

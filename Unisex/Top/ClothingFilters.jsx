@@ -1,5 +1,4 @@
-import { brands, colors,  getColorStyle, sizes } from './ClothingData';
-
+import { brands, colors, getColorStyle, sizes } from './ClothingData';
 
 const ClothingFilters = ({
   searchQuery,
@@ -10,8 +9,6 @@ const ClothingFilters = ({
   setSortBy,
   viewMode,
   setViewMode,
-  selectedGender,
-  setSelectedGender,
   selectedBrand,
   setSelectedBrand,
   selectedSize,
@@ -145,7 +142,7 @@ const ClothingFilters = ({
             gap: '16px', 
             flex: 1 
           }}>
-            <div style={{ position: 'relative', flex: 1, maxWidth: '400px' }}>
+            {/* <div style={{ position: 'relative', flex: 1, maxWidth: '400px' }}>
               <span style={{
                 position: 'absolute',
                 left: '12px',
@@ -161,7 +158,7 @@ const ClothingFilters = ({
                 className="luxury-input"
                 style={{ paddingLeft: '40px' }}
               />
-            </div>
+            </div> */}
             
             <button
               onClick={() => setShowFilters(!showFilters)}
@@ -198,7 +195,7 @@ const ClothingFilters = ({
             </select>
 
             <div style={{ display: 'flex', overflow: 'hidden' }}>
-               <button
+              <button
                 onClick={() => setViewMode('grid')}
                 className={`view-toggle ${viewMode === 'grid' ? 'active' : ''}`}
               >
@@ -228,7 +225,7 @@ const ClothingFilters = ({
               gap: '24px' 
             }}>
               {/* Gender Filter */}
-              <div>
+              {/* <div>
                 <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Category</h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {genders.map(gender => (
@@ -245,12 +242,12 @@ const ClothingFilters = ({
                     </label>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
               {/* Brand Filter */}
-              <div>
+              {/* <div>
                 <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Brand</h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '120px', overflowY: 'auto' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '180px', overflowY: 'auto' }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
                     <input
                       type="radio"
@@ -276,10 +273,10 @@ const ClothingFilters = ({
                     </label>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
               {/* Size Filter */}
-              <div>
+              {/* <div>
                 <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Size</h3>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
                   {sizes.slice(0, 12).map(size => (
@@ -293,10 +290,10 @@ const ClothingFilters = ({
                     </button>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
               {/* Color Filter */}
-              <div>
+              {/* <div>
                 <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Color</h3>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
                   {colors.slice(0, 9).map(color => (
@@ -327,7 +324,7 @@ const ClothingFilters = ({
                     </button>
                   ))}
                 </div>
-              </div>
+              </div> */}
             </div>
 
             {/* Price Range */}
@@ -337,7 +334,7 @@ const ClothingFilters = ({
                 <input
                   type="range"
                   min="0"
-                  max="50000"
+                  max="30000"
                   value={priceRange[1]}
                   onChange={(e) => setPriceRange([0, parseInt(e.target.value)])}
                   style={{

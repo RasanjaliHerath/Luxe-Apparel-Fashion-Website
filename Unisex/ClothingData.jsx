@@ -8,6 +8,11 @@ export const clothingProducts = [
   ...BottomsProducts,
 ];
 
+export const categoryMap = {
+  all: "all",
+  Tops: "unisextops",
+  Bottoms: "unisexbottoms",
+};
 export { categories };
 export const brands = ['ZARA', 'H&M', 'UNIQLO', 'HUGO BOSS', 'LEVI\'S', 'COS', 'DESIGNER', 'MASSIMO DUTTI', 'VALENTINO', 'GUCCI', 'PRADA', 'DOLCE & GABBANA', 'FENDI', 'VERSACE', 'BURBERRY', 'CHANEL', 'DIOR', 'LOUIS VUITTON', 'SAINT LAURENT', 'BALENCIAGA', 'OFF-WHITE','ADIDAS', 'NIKE', 'PUMA', 'REEBOK', 'UNDER ARMOUR', 'NEW BALANCE', 'ASICS', 'CONVERSE', 'VANS', 'FILA', 'CROCS', 'TIMBERLAND', 'UGG'];
 export const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '26', '27', '28', '29', '30', '31', '32', '34', '38', '40', '42', '44', '46', '48'];

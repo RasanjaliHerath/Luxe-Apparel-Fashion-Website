@@ -198,7 +198,7 @@ const ClothingFilters = ({
             </select>
 
             <div style={{ display: 'flex', overflow: 'hidden' }}>
-               <button
+              <button
                 onClick={() => setViewMode('grid')}
                 className={`view-toggle ${viewMode === 'grid' ? 'active' : ''}`}
               >
@@ -214,175 +214,101 @@ const ClothingFilters = ({
           </div>
         </div>
 
-        {/* Expandable Filters */}
-        {showFilters && (
-          <div className="animate-fadeInUp" style={{
-            marginTop: '24px',
-            padding: '24px',
-            background: '#f9fafb',
-            borderRadius: '16px'
-          }}>
-            <div style={{ 
-              display: 'grid', 
-              gridTemplateColumns: window.innerWidth < 768 ? '1fr' : window.innerWidth < 1024 ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
-              gap: '24px' 
-            }}>
-              {/* Gender Filter */}
-              <div>
-                <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Category</h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  {genders.map(gender => (
-                    <label key={gender.value} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                      <input
-                        type="radio"
-                        name="gender"
-                        value={gender.value}
-                        checked={selectedGender === gender.value}
-                        onChange={(e) => setSelectedGender(e.target.value)}
-                        style={{ accentColor: '#f59e0b' }}
-                      />
-                      <span style={{ color: '#374151' }}>{gender.label}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
 
-              {/* Brand Filter */}
-              <div>
-                <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Brand</h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '120px', overflowY: 'auto' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                    <input
-                      type="radio"
-                      name="brand"
-                      value="all"
-                      checked={selectedBrand === 'all'}
-                      onChange={(e) => setSelectedBrand(e.target.value)}
-                      style={{ accentColor: '#f59e0b' }}
-                    />
-                    <span style={{ color: '#374151' }}>All Brands</span>
-                  </label>
-                  {brands.map(brand => (
-                    <label key={brand} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                      <input
-                        type="radio"
-                        name="brand"
-                        value={brand}
-                        checked={selectedBrand === brand}
-                        onChange={(e) => setSelectedBrand(e.target.value)}
-                        style={{ accentColor: '#f59e0b' }}
-                      />
-                      <span style={{ color: '#374151' }}>{brand}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
 
-              {/* Size Filter */}
-              <div>
-                <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Size</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
-                  {sizes.slice(0, 12).map(size => (
-                    <button
-                      key={size}
-                      onClick={() => setSelectedSize(selectedSize === size ? 'all' : size)}
-                      className={`filter-tag ${selectedSize === size ? 'active' : ''}`}
-                      style={{ padding: '8px 12px', fontSize: '12px' }}
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
+{/* Expandable Filters */}
+{showFilters && (
+  <div className="animate-fadeInUp" style={{
+    marginTop: '24px',
+    padding: '24px',
+    background: '#f9fafb',
+    borderRadius: '16px'
+  }}>
+    <div style={{ 
+      display: 'grid', 
+      gridTemplateColumns: window.innerWidth < 768 ? '1fr' : window.innerWidth < 1024 ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
+      gap: '24px' 
+    }}>
+      {/* Category Filter */}
+      <div>
+        <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Category</h3>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          {genders.map(gender => (
+            <label key={gender.value} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+              <input
+                type="radio"
+                name="gender"
+                value={gender.value}
+                checked={selectedGender === gender.value}
+                onChange={(e) => setSelectedGender(e.target.value)}
+                style={{ accentColor: '#f59e0b' }}
+              />
+              <span style={{ color: '#374151' }}>{gender.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
 
-              {/* Color Filter */}
-              <div>
-                <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Color</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
-                  {colors.slice(0, 9).map(color => (
-                    <button
-                      key={color}
-                      onClick={() => setSelectedColor(selectedColor === color ? 'all' : color)}
-                      className={`filter-tag ${selectedColor === color ? 'active' : ''}`}
-                      style={{ 
-                        padding: '10px 14px', 
-                        fontSize: '13px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        minWidth: '80px',
-                        justifyContent: 'flex-start'
-                      }}
-                    >
-                      <div style={{
-                        width: '20px',
-                        height: '20px',
-                        borderRadius: '50%',
-                        backgroundColor: getColorStyle(color),
-                        border: '2px solid #d1d5db',
-                        marginRight: '6px',
-                        flexShrink: 0
-                      }} />
-                      <span style={{whiteSpace: 'nowrap'}}>{color}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+      {/* Price Range */}
+      <div style={{ gridColumn: "span 3", display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px', alignSelf: 'flex-start' }}>Price Range</h3>
+        
+        {/* Slider slightly narrower than container */}
+        <input
+          type="range"
+          min="0"
+          max="30000"
+          value={priceRange[1]}
+          onChange={(e) => setPriceRange([0, parseInt(e.target.value)])}
+          style={{
+            width: '95%',  // slightly less than container width
+            height: '8px',
+            borderRadius: '4px',
+            background: '#e5e7eb',
+            outline: 'none',
+            cursor: 'pointer',
+            accentColor: '#f59e0b'
+          }}
+        />
+        <span style={{ color: '#374151', fontWeight: '500', marginTop: '6px', alignSelf: 'flex-start' }}>
+          Rs.0 - Rs.{priceRange[1]}
+        </span>
 
-            {/* Price Range */}
-            <div style={{ marginTop: '24px', paddingTop: '24px', borderTop: '1px solid #e5e7eb' }}>
-              <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Price Range</h3>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <input
-                  type="range"
-                  min="0"
-                  max="50000"
-                  value={priceRange[1]}
-                  onChange={(e) => setPriceRange([0, parseInt(e.target.value)])}
-                  style={{
-                    flex: 1,
-                    height: '8px',
-                    borderRadius: '4px',
-                    background: '#e5e7eb',
-                    outline: 'none',
-                    cursor: 'pointer',
-                    accentColor: '#f59e0b'
-                  }}
-                />
-                <span style={{ color: '#374151', fontWeight: '500' }}>Rs.0 - Rs.{priceRange[1]}</span>
-              </div>
-            </div>
+        {/* Products Found + Clear Filters below slider */}
+   {/* Products Found + Clear Filters below slider */}
+<div style={{ 
+  display: 'flex', 
+  justifyContent: 'space-between', 
+  alignItems: 'center', 
+  marginTop: '12px',
+  width: '95%' // match slider width
+}}>
+  <span style={{ color: '#6b7280', fontWeight: '500' }}>
+    {filteredProducts.length} products found
+  </span>
+  <button
+    onClick={clearAllFilters}
+    style={{
+      padding: '6px 12px',
+      color: '#6b7280',
+      background: 'transparent',
+      border: 'none',
+      fontWeight: '500',
+      cursor: 'pointer',
+      transition: 'color 0.3s ease'
+    }}
+    onMouseOver={(e) => e.target.style.color = '#1f2937'}
+    onMouseOut={(e) => e.target.style.color = '#6b7280'}
+  >
+    Clear All Filters
+  </button>
+</div>
 
-            {/* Clear Filters */}
-            <div style={{ 
-              marginTop: '24px', 
-              paddingTop: '24px', 
-              borderTop: '1px solid #e5e7eb', 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'center' 
-            }}>
-              <span style={{ color: '#6b7280' }}>{filteredProducts.length} products found</span>
-              <button
-                onClick={clearAllFilters}
-                style={{
-                  padding: '8px 16px',
-                  color: '#6b7280',
-                  background: 'transparent',
-                  border: 'none',
-                  fontWeight: '500',
-                  cursor: 'pointer',
-                  transition: 'color 0.3s ease'
-                }}
-                onMouseOver={(e) => e.target.style.color = '#1f2937'}
-                onMouseOut={(e) => e.target.style.color = '#6b7280'}
-              >
-                Clear All Filters
-              </button>
-            </div>
-          </div>
-        )}
+      </div>
+    </div>
+  </div>
+)}
+
       </div>
     </section>
   );

@@ -1,15 +1,86 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { categories } from './ClothingData';
 import bgImage from '../../../../assets/unisex.webp';
 
-const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCategory }) => {
+const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCategory, products }) => {
+  const [uniqueCategories, setUniqueCategories] = useState([]);
+
+  // Generate unique categories dynamically from products
+  useEffect(() => {
+    if (products && products.length > 0) {
+      const cats = Array.from(
+        new Set(products.map((p) => p.category).filter(Boolean))
+      ).map((cat) => {
+        const count = products.filter((p) => p.category === cat).length;
+        return { label: cat, value: cat, count };
+      });
+      setUniqueCategories(cats);
+    } else {
+      // fallback from static categories if no products
+      setUniqueCategories(categories.slice(1).map((cat) => ({ ...cat, count: 0 })));
+    }
+  }, [products]);
+
   return (
     <section
       style={{
         padding: '48px 0',
-         backgroundImage: `url(${bgImage})`,
+        backgroundImage: `url(${bgImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        position: 'relative',
       }}
     >
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px', position: 'relative', zIndex: 1 }}>
+        <div
+          className={visibleSections.has('quick-nav') ? 'animate-fadeInUp' : ''}
+          id="quick-nav"
+          data-section
+        >
+          <h2
+            style={{
+              fontSize: '3rem',
+              fontWeight: 'bold',
+              textAlign: 'center',
+              color: '#ffb10a',
+              textShadow: '1px 1px 4px rgba(0,0,0,0.5)',
+              marginBottom: '32px',
+            }}
+          >
+            Style Without Boundaries
+          </h2>
+
+          <div
+            style={{
+              display: 'flex',
+              gap: '16px',
+              overflowX: 'auto',
+              paddingBottom: '12px',
+              WebkitOverflowScrolling: 'touch',
+              scrollBehavior: 'smooth',
+              borderBottom: '1px solid #e5e7eb',
+            }}
+          >
+            {uniqueCategories.map((category, index) => (
+              <button
+                key={category.value}
+                className={`filter-tag ${selectedCategory === category.value ? 'active' : ''}`}
+                onClick={() => {
+                  setSelectedCategory(category.value);
+                  document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <div style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '4px' }}>
+                  {category.count}
+                </div>
+                <div style={{ fontSize: '0.75rem', fontWeight: '600' }}>{category.label}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
       <style>{`
         @keyframes fadeInUp {
           from { opacity: 0; transform: translateY(30px); }
@@ -40,85 +111,9 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
           color: #000;
           border-color: #d97706;
         }
-
-        /* Desktop: 8 items per row */
-        @media (min-width: 1024px) {
-          .filter-tag {
-            width: calc(100% / 8 - 16px);
-          }
-        }
-
-        /* Mobile: 2 items visible */
-        @media (max-width: 640px) {
-          .filter-tag {
-            width: calc(100% / 2 - 12px);
-          }
-        }
+        @media (min-width: 1024px) { .filter-tag { width: calc(100% / 8 - 16px); } }
+        @media (max-width: 640px) { .filter-tag { width: calc(100% / 2 - 12px); } }
       `}</style>
-
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
-        <div
-          className={visibleSections.has('quick-nav') ? 'animate-fadeInUp' : ''}
-          id="quick-nav"
-          data-section
-          style={{ opacity: visibleSections.has('quick-nav') ? 1 : 0 }}
-        >
-          <h2
-            style={{
-              fontSize: '3rem',
-              fontWeight: 'bold',
-              textAlign: 'center',
-              color: '#ffb10aff',
-              marginBottom: '32px',
-            }}
-          >
-           Style Without Boundaries
-          </h2>
-
-          {/* Scrollable horizontal flex container */}
-          <div
-            style={{
-              display: 'flex',
-              gap: '16px',
-              overflowX: 'auto',
-              paddingBottom: '12px',
-              WebkitOverflowScrolling: 'touch',
-              borderBottom: '1px solid #e5e7eb', // just to show area
-            }}
-          >
-            {categories.slice(1).map((category, index) => (
-              <button
-                key={category.value}
-                className={`filter-tag ${
-                  selectedCategory === category.value ? 'active' : ''
-                }`}
-                onClick={() => {
-                  setSelectedCategory(category.value);
-                  document
-                    .getElementById('products')
-                    ?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                style={{
-                  animationDelay: `${index * 100}ms`,
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: '1.5rem',
-                    fontWeight: 'bold',
-                    marginBottom: '4px',
-                  }}
-                >
-                  {category.count}
-                </div>
-                <div style={{ fontSize: '0.75rem', fontWeight: '600' }}>
-                  {category.label}
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
     </section>
   );
 };

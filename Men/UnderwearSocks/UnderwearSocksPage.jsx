@@ -1,0 +1,128 @@
+import { useEffect, useRef, useState } from 'react';
+import { getFilteredProducts, getSortedProducts } from './ClothingData.jsx';
+import ClothingFilters from './ClothingFilters.jsx';
+import ClothingQuickNav from './ClothingQuickNav.jsx';
+import ProductCard from '../ProductCard.jsx';
+import ProductListItem from '../ProductListItem.jsx';
+
+const API_URL = "http://localhost/fa_web/menclothingcategory.php?table=menunderwearsocks&mode=products";
+
+const UnderwearSocksPage = () => {
+  const [products, setProducts] = useState([]);
+  const [viewMode, setViewMode] = useState("grid");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedBrand, setSelectedBrand] = useState("all");
+  const [selectedSize, setSelectedSize] = useState("all");
+  const [selectedColor, setSelectedColor] = useState("all");
+  const [sortBy, setSortBy] = useState("featured");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [priceRange, setPriceRange] = useState([0, 5000]);
+  const [showFilters, setShowFilters] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const productSectionRef = useRef(null);
+  const productsPerPage = 6;
+
+  // Fetch products from PHP backend
+  const fetchProducts = async () => {
+    try {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      if (Array.isArray(data)) setProducts(data);
+      else if (data?.products && Array.isArray(data.products)) setProducts(data.products);
+      else setProducts([]);
+    } catch (err) {
+      console.error("Failed to fetch products:", err);
+      setProducts([]);
+    }
+  };
+
+  useEffect(() => { fetchProducts(); }, []);
+
+  // Filters
+  const filters = { selectedCategory, selectedBrand, selectedSize, selectedColor, searchQuery, priceRange };
+  const filteredProducts = getFilteredProducts(products, filters);
+  const sortedProducts = getSortedProducts(filteredProducts, sortBy);
+
+  // Pagination
+  const totalPages = Math.ceil(sortedProducts.length / productsPerPage);
+  const startIndex = (currentPage - 1) * productsPerPage;
+  const paginatedProducts = sortedProducts.slice(startIndex, startIndex + productsPerPage);
+
+  const scrollToProducts = () => productSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  const clearAllFilters = () => {
+    setSelectedCategory("all");
+    setSelectedBrand("all");
+    setSelectedSize("all");
+    setSelectedColor("all");
+    setSearchQuery("");
+    setPriceRange([0, 5000]);
+  };
+
+  return (
+    <div>
+      <ClothingQuickNav
+        selectedCategory={selectedCategory}
+        setSelectedCategory={setSelectedCategory}
+        visibleSections={new Set()}
+        products={products}
+      />
+
+      <div style={{ minHeight: "100vh", background: "#f9fafb", padding: "48px 0" }}>
+        <ClothingFilters
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          showFilters={showFilters}
+          setShowFilters={setShowFilters}
+          sortBy={sortBy}
+          setSortBy={setSortBy}
+          viewMode={viewMode}
+          setViewMode={setViewMode}
+          selectedBrand={selectedBrand}
+          setSelectedBrand={setSelectedBrand}
+          selectedSize={selectedSize}
+          setSelectedSize={setSelectedSize}
+          selectedColor={selectedColor}
+          setSelectedColor={setSelectedColor}
+          priceRange={priceRange}
+          setPriceRange={setPriceRange}
+          filteredProducts={filteredProducts}
+          clearAllFilters={clearAllFilters}
+        />
+
+        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 20px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "32px" }}>
+            <h1 style={{ fontSize: "2.5rem", fontWeight: "bold", color: "#1f2937" }}>
+              Underwear & Socks ({filteredProducts.length} items)
+            </h1>
+          </div>
+
+          <div ref={productSectionRef}>
+            {viewMode === "grid" ? (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "32px" }}>
+                {paginatedProducts.map((product) => <ProductCard key={product.id} product={product} />)}
+              </div>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+                {paginatedProducts.map((product) => <ProductListItem key={product.id} product={product} />)}
+              </div>
+            )}
+
+            {totalPages > 1 && (
+              <div style={{ display: "flex", justifyContent: "center", alignItems: "center", marginTop: "32px", gap: "8px" }}>
+                <button onClick={() => { setCurrentPage(prev => Math.max(prev - 1, 1)); setTimeout(scrollToProducts, 0); }} disabled={currentPage === 1}>Previous</button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                  <button key={page} onClick={() => { setCurrentPage(page); setTimeout(scrollToProducts, 0); }}>{page}</button>
+                ))}
+                <button onClick={() => { setCurrentPage(prev => Math.min(prev + 1, totalPages)); setTimeout(scrollToProducts, 0); }} disabled={currentPage === totalPages}>Next</button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default UnderwearSocksPage;

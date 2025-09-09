@@ -1,13 +1,31 @@
-import React from 'react';
-import { categories } from './ClothingData';
+import React, { useEffect, useState } from 'react';
 import bgImage from '../../../../assets/mens.webp';
 
-const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCategory }) => {
+const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCategory, products }) => {
+  const [uniqueCategories, setUniqueCategories] = useState([]);
+
+  // Build categories dynamically from products
+  useEffect(() => {
+    if (products && products.length > 0) {
+      const cats = Array.from(
+        new Set(products.map((p) => p.category).filter(Boolean))
+      ).map((cat) => {
+        const count = products.filter((p) => p.category === cat).length;
+        return { label: cat, value: cat, count };
+      });
+      setUniqueCategories(cats);
+    } else {
+      setUniqueCategories([]); // fallback empty if no products
+    }
+  }, [products]);
+
   return (
     <section
       style={{
         padding: '48px 0',
-         backgroundImage: `url(${bgImage})`,
+        backgroundImage: `url(${bgImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
       }}
     >
       <style>{`
@@ -62,7 +80,6 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
           className={visibleSections.has('quick-nav') ? 'animate-fadeInUp' : ''}
           id="quick-nav"
           data-section
-          style={{ opacity: visibleSections.has('quick-nav') ? 1 : 0 }}
         >
           <h2
             style={{
@@ -73,7 +90,7 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
               marginBottom: '32px',
             }}
           >
-            Elegance in Every Stitch
+            Effortless Everyday Style
           </h2>
 
           {/* Scrollable horizontal flex container */}
@@ -87,17 +104,13 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
               paddingBottom: '8px',
             }}
           >
-            {categories.slice(1).map((category, index) => (
+            {uniqueCategories.map((category, index) => (
               <button
                 key={category.value}
-                className={`filter-tag ${
-                  selectedCategory === category.value ? 'active' : ''
-                }`}
+                className={`filter-tag ${selectedCategory === category.value ? 'active' : ''}`}
                 onClick={() => {
                   setSelectedCategory(category.value);
-                  document
-                    .getElementById('products')
-                    ?.scrollIntoView({ behavior: 'smooth' });
+                  document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
                 }}
                 style={{
                   animationDelay: `${index * 100}ms`,

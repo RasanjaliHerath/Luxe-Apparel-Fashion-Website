@@ -22,6 +22,8 @@ console.log('viewMode:', viewMode);
 console.log('visibleSections:', visibleSections);
 console.log('currentPage:', currentPage, 'totalPages:', totalPages);
 
+  // Debug: log paginatedProducts for troubleshooting
+  console.log('Rendering products:', paginatedProducts);
   return (
     <section style={{ padding: '48px 0' }} id="products">
       <style>{`

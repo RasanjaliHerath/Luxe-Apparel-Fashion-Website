@@ -1,12 +1,21 @@
-import React from 'react';
-import { categories } from './ClothingData';
+import React, { useEffect, useState } from "react";
 
 const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCategory }) => {
+  const [categories, setCategories] = useState([]);
+
+  // ✅ Fetch categories dynamically from backend
+  useEffect(() => {
+    fetch("http://localhost/fa_web/menclothing.php?mode=categories")
+      .then((res) => res.json())
+      .then((data) => setCategories(data))
+      .catch((err) => console.error("Error fetching men categories:", err));
+  }, []);
+
   return (
     <section
       style={{
-        padding: '48px 0',
-        background: 'linear-gradient(90deg, #f9fafb 0%, #fefce8 100%)',
+        padding: "48px 0",
+        background: "linear-gradient(90deg, #f9fafb 0%, #fefce8 100%)",
       }}
     >
       <style>{`
@@ -43,75 +52,69 @@ const ClothingQuickNav = ({ visibleSections, selectedCategory, setSelectedCatego
 
         /* Desktop: 8 items per row */
         @media (min-width: 1024px) {
-          .filter-tag {
-            width: calc(100% / 8 - 12px);
-          }
+          .filter-tag { width: calc(100% / 8 - 12px); }
         }
 
         /* Mobile: 2 items per row */
         @media (max-width: 640px) {
-          .filter-tag {
-            width: calc(100% / 2 - 12px);
-          }
+          .filter-tag { width: calc(100% / 2 - 12px); }
         }
       `}</style>
 
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
+      <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 20px" }}>
         <div
-          className={visibleSections.has('quick-nav') ? 'animate-fadeInUp' : ''}
+          className={visibleSections.has("quick-nav") ? "animate-fadeInUp" : ""}
           id="quick-nav"
           data-section
-          style={{ opacity: visibleSections.has('quick-nav') ? 1 : 0 }}
+          style={{ opacity: visibleSections.has("quick-nav") ? 1 : 0 }}
         >
           <h2
             style={{
-              fontSize: '2rem',
-              fontWeight: 'bold',
-              textAlign: 'center',
-              color: '#1f2937',
-              marginBottom: '32px',
+              fontSize: "2rem",
+              fontWeight: "bold",
+              textAlign: "center",
+              color: "#1f2937",
+              marginBottom: "32px",
             }}
           >
             Shop by Category
           </h2>
 
-          {/* Scrollable horizontal flex container */}
+          {/* Dynamic Quick Nav */}
           <div
             style={{
-              display: 'flex',
-              gap: '16px',
-              overflowX: 'auto',
-              scrollBehavior: 'smooth',
-              WebkitOverflowScrolling: 'touch',
-              paddingBottom: '8px',
+              display: "flex",
+              gap: "16px",
+              overflowX: "auto",
+              scrollBehavior: "smooth",
+              WebkitOverflowScrolling: "touch",
+              paddingBottom: "8px",
             }}
           >
-            {categories.slice(1).map((category, index) => (
+            {categories.map((category, index) => (
               <button
                 key={category.value}
                 className={`filter-tag ${
-                  selectedCategory === category.value ? 'active' : ''
+                  selectedCategory === category.value ? "active" : ""
                 }`}
                 onClick={() => {
                   setSelectedCategory(category.value);
                   document
-                    .getElementById('products')
-                    ?.scrollIntoView({ behavior: 'smooth' });
+                    .getElementById("products")
+                    ?.scrollIntoView({ behavior: "smooth" });
                 }}
-                style={{
-                  animationDelay: `${index * 100}ms`,
-                }}
+                style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div
                   style={{
-                    fontSize: '1.5rem',
-                    fontWeight: 'bold',
-                    marginBottom: '4px',
+                    fontSize: "1.5rem",
+                    fontWeight: "bold",
+                    marginBottom: "4px",
                   }}
                 >
                   {category.count}
                 </div>
-                <div style={{ fontSize: '0.75rem', fontWeight: '600' }}>
+                <div style={{ fontSize: "0.75rem", fontWeight: "600" }}>
                   {category.label}
                 </div>
               </button>

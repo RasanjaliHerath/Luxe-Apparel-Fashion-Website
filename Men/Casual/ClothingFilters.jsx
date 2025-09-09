@@ -226,7 +226,7 @@ const ClothingFilters = ({
               gap: '24px' 
             }}>
               {/* Gender Filter */}
-              {/* <div>
+               {/* <div>
                 <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Category</h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {genders.map(gender => (
@@ -243,10 +243,10 @@ const ClothingFilters = ({
                     </label>
                   ))}
                 </div>
-              </div> */}
+              </div>  */}
 
               {/* Brand Filter */}
-              <div>
+              {/* <div>
                 <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Brand</h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '120px', overflowY: 'auto' }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
@@ -274,10 +274,10 @@ const ClothingFilters = ({
                     </label>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
               {/* Size Filter */}
-              <div>
+              {/* <div>
                 <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Size</h3>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
                   {sizes.slice(0, 12).map(size => (
@@ -291,10 +291,10 @@ const ClothingFilters = ({
                     </button>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
               {/* Color Filter */}
-              <div>
+              {/* <div>
                 <h3 style={{ fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>Color</h3>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
                   {colors.slice(0, 9).map(color => (
@@ -325,7 +325,7 @@ const ClothingFilters = ({
                     </button>
                   ))}
                 </div>
-              </div>
+              </div> */}
             </div>
             {/* Price Range */}
             <div style={{ marginTop: '24px', paddingTop: '24px', borderTop: '1px solid #e5e7eb' }}>
