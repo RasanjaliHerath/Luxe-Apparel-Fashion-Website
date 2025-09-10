@@ -112,7 +112,18 @@ const ProductCard = ({
 
       {/* Product Image + Badges */}
       <div style={{ position: 'relative', overflow: 'hidden' }}>
-        <img src={imageURL} alt={product.name} className="product-image" />
+        <img
+  src={imageURL}
+  alt={product.name}
+  className="product-image"
+  style={{
+    width: '100%',
+    height: '350px',       // increase height
+    objectFit: 'contain',  // show entire image without cropping
+    transition: 'transform 0.7s ease',
+  }}
+/>
+
         
         <div style={{ position: 'absolute', top: '16px', left: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {productLabel === "new" && <span className="badge badge-new">NEW</span>}

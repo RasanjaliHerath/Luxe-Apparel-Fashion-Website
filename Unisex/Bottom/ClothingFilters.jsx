@@ -142,7 +142,7 @@ const ClothingFilters = ({
             gap: '16px', 
             flex: 1 
           }}>
-            {/* <div style={{ position: 'relative', flex: 1, maxWidth: '400px' }}>
+            <div style={{ position: 'relative', flex: 1, maxWidth: '400px' }}>
               <span style={{
                 position: 'absolute',
                 left: '12px',
@@ -158,7 +158,7 @@ const ClothingFilters = ({
                 className="luxury-input"
                 style={{ paddingLeft: '40px' }}
               />
-            </div> */}
+            </div>
             
             <button
               onClick={() => setShowFilters(!showFilters)}
