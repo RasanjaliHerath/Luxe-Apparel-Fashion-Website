@@ -123,8 +123,13 @@ const ProductCard = ({
     transition: 'transform 0.7s ease',
   }}
 />
+{/* Trending Badge */}
+{product.is_trending === "1" || product.is_trending === 1 ? (
+  <span className="absolute top-2 right-2 bg-orange-600 text-white text-xs px-2 py-1 rounded-md">
+    🔥 Trending
+  </span>
+) : null}
 
-        
         <div style={{ position: 'absolute', top: '16px', left: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {productLabel === "new" && <span className="badge badge-new">NEW</span>}
           {productLabel === "sale" && <span className="badge badge-sale">SALE</span>}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getFilteredProducts, getSortedProducts } from './ClothingData.jsx';
 import ClothingFilters from './ClothingFilters.jsx';
 import ClothingQuickNav from './ClothingQuickNav.jsx';
-import ProductCard from './ProductCard.jsx';
+import ProductCard from '../ProductCard.jsx';
 import ProductListItem from '../ProductListItem.jsx';
 
 const API_URL = "http://localhost/fa_web/unisexbottoms.php"; // backend URL
