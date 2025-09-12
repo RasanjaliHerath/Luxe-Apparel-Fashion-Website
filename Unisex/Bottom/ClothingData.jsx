@@ -46,42 +46,48 @@ export const getFilteredProducts = (products, filters) => {
     priceRange
   } = filters;
 
-  const query = searchQuery?.trim().toLowerCase().replace(/\s+/g, '') || "";
+  const query = searchQuery?.trim().toLowerCase() || "";
 
   return products.filter(product => {
-    // Category
+    // Category filter
     if (selectedCategory !== 'all' && product.sub_category?.toLowerCase() !== selectedCategory.toLowerCase()) return false;
 
-
-    // Brand
+    // Brand filter
     if (selectedBrand !== 'all' && product.brand?.toLowerCase() !== selectedBrand.toLowerCase()) return false;
 
-    // Size
+    // Size filter
     if (selectedSize !== 'all' && !(product.sizes || []).includes(selectedSize)) return false;
 
-    // Color
+    // Color filter
     if (selectedColor !== 'all') {
       if (Array.isArray(product.color)) {
         if (!product.color.some(c => c.toLowerCase() === selectedColor.toLowerCase())) return false;
       } else if (product.color?.toLowerCase() !== selectedColor.toLowerCase()) return false;
     }
 
-    // Search
-    if (query) {
-      const normalize = val => val?.toString().toLowerCase().replace(/\s+/g,'') || '';
-      const matches = (product.name && normalize(product.name).includes(query)) ||
-                      (product.category && normalize(product.category).includes(query)) ||
-                      (product.label && normalize(product.label).includes(query)) ||
-                      (product.brand && normalize(product.brand).includes(query));
-      if (!matches) return false;
-    }
+    // Search query
+if (query) {
+  const normalize = val => val?.toString().toLowerCase().replace(/\s+/g,'') || '';
 
-    // Price
+  const matches = 
+      (product.name && normalize(product.name).includes(query)) ||
+      (product.category && normalize(product.category).includes(query)) ||
+      (product.label && normalize(product.label).includes(query)) ||
+      (product.brand && normalize(product.brand).includes(query)) ||
+      (product.stock && normalize(product.stock).includes(query)) ||
+      (product.is_trending && normalize(product.is_trending).startsWith(query)); // <-- partial match for trending
+
+  if (!matches) return false;
+}
+
+
+    // Price filter
     if (product.price < priceRange[0] || product.price > priceRange[1]) return false;
 
     return true;
   });
 };
+
 
 export const getSortedProducts = (products, sortBy) => {
   return [...products].sort((a, b) => {

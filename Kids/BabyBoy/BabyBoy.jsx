@@ -34,9 +34,20 @@ const BabyBoyPage = () => {
     }
   };
 
-  useEffect(() => {
-    fetchProducts();
-  }, []);
+useEffect(() => {
+  const fetchProducts = async () => {
+    try {
+      const res = await fetch(`${API_URL}?search=${encodeURIComponent(searchQuery)}`);
+      const data = await res.json();
+      setProducts(data);
+    } catch (err) {
+      console.error("Failed to fetch products:", err);
+    }
+  };
+
+  fetchProducts();
+}, [searchQuery]); // ✅ re-fetch whenever the user types
+
 
   // Filter and sort
   const filters = { selectedCategory, selectedBrand, selectedSize, selectedColor, searchQuery, priceRange };

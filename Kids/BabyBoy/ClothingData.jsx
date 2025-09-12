@@ -41,19 +41,36 @@ export const getColorStyle = (color) => {
 
 export const getFilteredProducts = (products, filters) => {
   return products.filter(product => {
-    const matchesCategory = filters.selectedCategory === 'all' || product.category === filters.selectedCategory;
+    // Convert colors and tags from string to array if needed
+    const productColors = product.color ? product.color.split(',') : [];
+    const productTags = product.tags ? product.tags.split(',') : [];
 
-const matchesBrand = filters.selectedBrand === 'all' || product.brand.toLowerCase() === filters.selectedBrand.toLowerCase();
-    const matchesSize = filters.selectedSize === 'all' || product.size.includes(filters.selectedSize);
-    const matchesColor = filters.selectedColor === 'all' || product.color.some(color => 
-      color.toLowerCase().includes(filters.selectedColor.toLowerCase())
-    );
-    const matchesSearch = product.name.toLowerCase().includes(filters.searchQuery.toLowerCase()) ||
-                         product.tags.some(tag => tag.toLowerCase().includes(filters.searchQuery.toLowerCase()));
-    const matchesPrice = product.price >= filters.priceRange[0] && product.price <= filters.priceRange[1];
+    const matchesCategory =
+      filters.selectedCategory === 'all' || product.category === filters.selectedCategory;
 
-    return matchesCategory  && matchesBrand && matchesSize && 
-           matchesColor && matchesSearch && matchesPrice;
+    const matchesBrand =
+      filters.selectedBrand === 'all' ||
+      (product.brand && product.brand.toLowerCase() === filters.selectedBrand.toLowerCase());
+
+    const matchesColor =
+      filters.selectedColor === 'all' ||
+      productColors.some(color => color.toLowerCase() === filters.selectedColor.toLowerCase());
+
+    // ✅ Fix search → check name, category, label, stock, brand
+    const matchesSearch =
+      !filters.searchQuery ||
+      (product.name && product.name.toLowerCase().includes(filters.searchQuery.toLowerCase())) ||
+      (product.category && product.category.toLowerCase().includes(filters.searchQuery.toLowerCase())) ||
+      (product.label && product.label.toLowerCase().includes(filters.searchQuery.toLowerCase())) ||
+      (product.stock && String(product.stock).toLowerCase().includes(filters.searchQuery.toLowerCase())) ||
+      (product.brand && product.brand.toLowerCase().includes(filters.searchQuery.toLowerCase())) ||
+      productTags.some(tag => tag.toLowerCase().includes(filters.searchQuery.toLowerCase()));
+
+    const matchesPrice =
+      Number(product.price) >= filters.priceRange[0] &&
+      Number(product.price) <= filters.priceRange[1];
+
+    return matchesCategory && matchesBrand && matchesColor && matchesSearch && matchesPrice;
   });
 };
 

@@ -69,14 +69,20 @@ export const getFilteredProducts = (products, filters) => {
     }
 
     // Search
-    if (query) {
-      const normalize = val => val?.toString().toLowerCase().replace(/\s+/g,'') || '';
-      const matches = (product.name && normalize(product.name).includes(query)) ||
-                      (product.category && normalize(product.category).includes(query)) ||
-                      (product.label && normalize(product.label).includes(query)) ||
-                      (product.brand && normalize(product.brand).includes(query));
-      if (!matches) return false;
-    }
+if (query) {
+  const normalize = val => val?.toString().toLowerCase().replace(/\s+/g,'') || '';
+
+  const matches = 
+      (product.name && normalize(product.name).includes(query)) ||
+      (product.category && normalize(product.category).includes(query)) ||
+      (product.label && normalize(product.label).includes(query)) ||
+      (product.brand && normalize(product.brand).includes(query)) ||
+      (product.stock && normalize(product.stock).includes(query)) ||
+      (product.is_trending && normalize(product.is_trending).startsWith(query)); // <-- partial match for trending
+
+  if (!matches) return false;
+}
+
 
     // Price
     if (product.price < priceRange[0] || product.price > priceRange[1]) return false;

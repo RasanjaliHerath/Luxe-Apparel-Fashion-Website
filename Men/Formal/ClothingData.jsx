@@ -50,31 +50,38 @@ export const getFilteredProducts = (products, filters) => {
   const query = searchQuery?.trim().toLowerCase().replace(/\s+/g, '') || "";
 
   return products.filter(product => {
-    // Category filter
-    if (selectedCategory !== 'all' && product.category.toLowerCase() !== selectedCategory.toLowerCase()) return false;
+    // Category
+    if (selectedCategory !== 'all' && product.sub_category?.toLowerCase() !== selectedCategory.toLowerCase()) return false;
 
-    // Brand filter
-    if (selectedBrand !== 'all' && product.brand.toLowerCase() !== selectedBrand.toLowerCase()) return false;
+    // Brand
+    if (selectedBrand !== 'all' && product.brand?.toLowerCase() !== selectedBrand.toLowerCase()) return false;
 
-    // Size filter
+    // Size
     if (selectedSize !== 'all' && !(product.sizes || []).includes(selectedSize)) return false;
 
-    // Color filter
-    if (selectedColor !== 'all' && product.color.toLowerCase() !== selectedColor.toLowerCase()) return false;
-
-    // Search filter: name, category, label, stock, brand
-    if (query) {
-      const matches =
-        (product.name && product.name.toLowerCase().includes(query)) ||
-        (product.category && product.category.toLowerCase().replace(/\s+/g,'').includes(query)) ||
-        (product.label && product.label.toLowerCase().includes(query)) ||
-        (product.stock !== undefined && String(product.stock).toLowerCase().includes(query)) ||
-        (product.brand && product.brand.toLowerCase().includes(query));
-
-      if (!matches) return false;
+    // Color
+    if (selectedColor !== 'all') {
+      if (Array.isArray(product.color)) {
+        if (!product.color.some(c => c.toLowerCase() === selectedColor.toLowerCase())) return false;
+      } else if (product.color?.toLowerCase() !== selectedColor.toLowerCase()) return false;
     }
 
-    // Price filter
+    // Search query
+   if (query) {
+  const normalize = val => val?.toString().toLowerCase().replace(/\s+/g,'') || '';
+
+  const matches = 
+      (product.name && normalize(product.name).includes(query)) ||
+      (product.category && normalize(product.category).includes(query)) ||
+      (product.label && normalize(product.label).includes(query)) ||
+      (product.brand && normalize(product.brand).includes(query)) ||
+      (product.stock && normalize(product.stock).includes(query)) ||
+      (product.is_trending && normalize(product.is_trending).startsWith(query)); // <-- partial match for trending
+
+  if (!matches) return false;
+}
+
+    // Price
     if (product.price < priceRange[0] || product.price > priceRange[1]) return false;
 
     return true;

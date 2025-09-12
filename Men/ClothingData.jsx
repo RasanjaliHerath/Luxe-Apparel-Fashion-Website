@@ -11,10 +11,11 @@ export const clothingProducts = [
 // ✅ Add this
 export const categoryMap = {
   all: null,
-  casualwear: "Casualwear",
-  formalwear: "Formalwear",
-  "underwear&socks": "Underwear & Socks"
+  casualwear: "mencasualwear",
+  formalwear: "menformalwear",
+  "underwearsocks": "menunderwearsocks"
 };
+
 
 export { categories };
 
@@ -63,57 +64,44 @@ export const getFilteredProducts = (products, filters) => {
     priceRange
   } = filters;
 
-  // ✅ Normalize query (lowercase + remove spaces)
   const query = searchQuery?.trim().toLowerCase().replace(/\s+/g, '') || "";
 
   return products.filter(product => {
-    // ✅ Category filter
-    if (
-      selectedCategory !== 'all' &&
-      product.category?.toLowerCase() !== selectedCategory.toLowerCase()
-    ) return false;
+    // Category
+   const mappedCategory = categoryMap[selectedCategory]; // map frontend -> sub_category
 
-    // ✅ Brand filter
-    if (
-      selectedBrand !== 'all' &&
-      product.brand?.toLowerCase() !== selectedBrand.toLowerCase()
-    ) return false;
+if (mappedCategory && product.sub_category?.toLowerCase() !== mappedCategory.toLowerCase()) return false;
 
-    // ✅ Size filter
-    if (
-      selectedSize !== 'all' &&
-      !(product.sizes || []).includes(selectedSize)
-    ) return false;
+    // Brand
+    if (selectedBrand !== 'all' && product.brand?.toLowerCase() !== selectedBrand.toLowerCase()) return false;
 
-    // ✅ Color filter
+    // Size
+    if (selectedSize !== 'all' && !(product.sizes || []).includes(selectedSize)) return false;
+
+    // Color
     if (selectedColor !== 'all') {
       if (Array.isArray(product.color)) {
-        if (!product.color.some(c => c.toLowerCase() === selectedColor.toLowerCase())) {
-          return false;
-        }
-      } else if (product.color?.toLowerCase() !== selectedColor.toLowerCase()) {
-        return false;
-      }
+        if (!product.color.some(c => c.toLowerCase() === selectedColor.toLowerCase())) return false;
+      } else if (product.color?.toLowerCase() !== selectedColor.toLowerCase()) return false;
     }
 
-    // ✅ Search filter: normalize all fields (remove spaces)
-    if (query) {
-      const normalize = (val) => val?.toString().toLowerCase().replace(/\s+/g, '') || "";
+    // Search query
+   if (query) {
+  const normalize = val => val?.toString().toLowerCase().replace(/\s+/g,'') || '';
 
-      const matches =
-        (product.name && normalize(product.name).includes(query)) ||
-        (product.category && normalize(product.category).includes(query)) ||
-        (product.label && normalize(product.label).includes(query)) ||
-        (product.stock !== undefined && normalize(product.stock).includes(query)) ||
-        (product.brand && normalize(product.brand).includes(query));
+  const matches = 
+      (product.name && normalize(product.name).includes(query)) ||
+      (product.category && normalize(product.category).includes(query)) ||
+      (product.label && normalize(product.label).includes(query)) ||
+      (product.brand && normalize(product.brand).includes(query)) ||
+      (product.stock && normalize(product.stock).includes(query)) ||
+      (product.is_trending && normalize(product.is_trending).startsWith(query)); // <-- partial match for trending
 
-      if (!matches) return false;
-    }
+  if (!matches) return false;
+}
 
-    // ✅ Price filter
-    if (product.price < priceRange[0] || product.price > priceRange[1]) {
-      return false;
-    }
+    // Price
+    if (product.price < priceRange[0] || product.price > priceRange[1]) return false;
 
     return true;
   });
