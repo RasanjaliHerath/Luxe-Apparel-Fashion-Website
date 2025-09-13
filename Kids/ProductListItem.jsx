@@ -8,7 +8,18 @@ const ProductListItem = ({ product, addToCart }) => {
     : `${baseURL}${product.image}`;
 
   // Normalize label
-  const productLabel = product.label ? product.label.toLowerCase() : null;
+ // Ensure label is an array
+const labels = Array.isArray(product.label)
+  ? product.label
+  : product.label
+  ? product.label.split(",")
+  : [];
+
+    const isTrending = product.is_trending === "Trending";
+// Then check for New / Sale
+const isNew = labels.map(l => l.toLowerCase()).includes("new");
+const isSale = labels.map(l => l.toLowerCase()).includes("sale");
+
 
   // Ensure price values
   const price = Number(product.price) || 0;
@@ -76,15 +87,22 @@ const ProductListItem = ({ product, addToCart }) => {
     className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
   />
 
+
+ {isTrending && (
+          <span className="absolute top-2 right-2 bg-orange-600 text-white text-xs px-2 py-1 rounded-md">
+            🔥 Trending
+          </span>
+        )}
+
+
+
         {/* Labels */}
-        <div className="absolute top-2 left-2 flex flex-col gap-1">
-          {productLabel === "new" && (
-            <span className="badge badge-new">NEW</span>
-          )}
-          {productLabel === "sale" && (
-            <span className="badge badge-sale">SALE</span>
-          )}
-        </div>
+        {/* Labels */}
+<div className="absolute top-2 left-2 flex flex-col gap-1">
+  {isNew && <span className="badge badge-new">NEW</span>}
+  {isSale && <span className="badge badge-sale">SALE</span>}
+</div>
+
       </div>
 
       {/* Product Info */}

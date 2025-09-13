@@ -144,7 +144,27 @@ const ClothingFilters = ({
             gap: '16px', 
             flex: 1 
           }}>
-            
+            <div style={{ position: "relative", flex: 1, maxWidth: "400px" }}>
+              <span
+                style={{
+                  position: "absolute",
+                  left: "12px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  fontSize: "18px",
+                }}
+              >
+                🔍
+              </span>
+              <input
+                type="text"
+                placeholder="Search clothing..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="luxury-input"
+                style={{ paddingLeft: "40px" }}
+              />
+            </div>
             
             <button
               onClick={() => setShowFilters(!showFilters)}

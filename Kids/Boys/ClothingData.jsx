@@ -39,70 +39,54 @@ export const getColorStyle = (color) => {
 };
 
 export const getFilteredProducts = (products, filters) => {
-  const query = filters.searchQuery?.toLowerCase() || '';
+  const {
+    selectedCategory,
+    selectedBrand,
+    selectedSize,
+    selectedColor,
+    searchQuery,
+    priceRange
+  } = filters;
 
-  return products
-    .filter((product) => {
-      const name = product.name?.toLowerCase() || '';
-      const category = product.category?.toLowerCase() || '';
-      const label = product.label?.toLowerCase() || '';
+  const query = searchQuery?.trim().toLowerCase().replace(/\s+/g, '') || "";
 
-      const matchesCategory =
-        filters.selectedCategory === 'all' ||
-        (product.category &&
-          product.category.toLowerCase() === filters.selectedCategory.toLowerCase());
+  return products.filter(product => {
+    // Category
+    if (selectedCategory !== 'all' && product.sub_category?.toLowerCase() !== selectedCategory.toLowerCase()) return false;
 
-      const matchesBrand =
-        filters.selectedBrand === 'all' ||
-        (product.brand &&
-          product.brand.toLowerCase() === filters.selectedBrand.toLowerCase());
+    // Brand
+    if (selectedBrand !== 'all' && product.brand?.toLowerCase() !== selectedBrand.toLowerCase()) return false;
 
-      const matchesSize =
-        filters.selectedSize === 'all' ||
-        (Array.isArray(product.size) &&
-          product.size.some(
-            (s) => s.toLowerCase() === filters.selectedSize.toLowerCase()
-          ));
+    // Size
+    if (selectedSize !== 'all' && !(product.sizes || []).includes(selectedSize)) return false;
 
-      const matchesColor =
-        filters.selectedColor === 'all' ||
-        (Array.isArray(product.color) &&
-          product.color.some(
-            (c) => c.toLowerCase() === filters.selectedColor.toLowerCase()
-          ));
+    // Color
+    if (selectedColor !== 'all') {
+      if (Array.isArray(product.color)) {
+        if (!product.color.some(c => c.toLowerCase() === selectedColor.toLowerCase())) return false;
+      } else if (product.color?.toLowerCase() !== selectedColor.toLowerCase()) return false;
+    }
 
-      const matchesPrice =
-        product.price >= filters.priceRange[0] &&
-        product.price <= filters.priceRange[1];
+    // Search query
+   if (query) {
+  const normalize = val => val?.toString().toLowerCase().replace(/\s+/g,'') || '';
 
-      // ✅ keep all products, but mark if they "match search"
-      const matchesSearch =
-        !query ||
-        name.includes(query) ||
-        category.includes(query) ||
-        label.includes(query);
+  const matches = 
+      (product.name && normalize(product.name).includes(query)) ||
+      (product.category && normalize(product.category).includes(query)) ||
+      (product.label && normalize(product.label).includes(query)) ||
+      (product.brand && normalize(product.brand).includes(query)) ||
+      (product.stock && normalize(product.stock).includes(query)) ||
+      (product.is_trending && normalize(product.is_trending).startsWith(query)); // <-- partial match for trending
 
-      // include everything, but later we’ll sort so matches come first
-      return matchesCategory && matchesBrand && matchesSize && matchesColor && matchesPrice;
-    })
-    .sort((a, b) => {
-      const aName = a.name?.toLowerCase() || '';
-      const aCategory = a.category?.toLowerCase() || '';
-      const aLabel = a.label?.toLowerCase() || '';
-      const aMatches =
-        !query || aName.includes(query) || aCategory.includes(query) || aLabel.includes(query);
+  if (!matches) return false;
+}
 
-      const bName = b.name?.toLowerCase() || '';
-      const bCategory = b.category?.toLowerCase() || '';
-      const bLabel = b.label?.toLowerCase() || '';
-      const bMatches =
-        !query || bName.includes(query) || bCategory.includes(query) || bLabel.includes(query);
+    // Price
+    if (product.price < priceRange[0] || product.price > priceRange[1]) return false;
 
-      // ✅ put matches first
-      if (aMatches && !bMatches) return -1;
-      if (!aMatches && bMatches) return 1;
-      return 0;
-    });
+    return true;
+  });
 };
 
 

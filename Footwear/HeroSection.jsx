@@ -5,9 +5,8 @@ import { Award } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="relative py-20 bg-black text-white">
-      {/* Dark overlay on image */}
-      <div className="absolute inset-0 bg-black/70">
+    <section className="relative py-20 bg-gradient-to-br from-black via-gray-900 to-black text-white">
+      <div className="absolute inset-0 opacity-60">
         <ImageWithFallback
           src={ImageName}
           alt="Luxury footwear collection"
@@ -27,7 +26,7 @@ export default function HeroSection() {
             <span className="text-amber-300 font-medium">Handcrafted Excellence</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium mb-6 text-white">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium mb-6">
             Designer Footwear
           </h1>
           <p className="text-xl text-gray-300 leading-relaxed font-normal">

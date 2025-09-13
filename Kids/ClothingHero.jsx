@@ -10,16 +10,17 @@ const ClothingHero = ({ visibleSections }) => {
 
   useEffect(() => {
     // Fetch stats from backend
-    fetch("http://localhost/fa_web/get_kids_stats.php")
-      .then((res) => res.json())
-      .then((data) => {
-        setStats({
-          productCount: data.total_products,
-          brandCount: data.unique_brands,
-          categoryCount: data.unique_categories,
-        });
-      })
-      .catch((err) => console.error("Error fetching stats:", err));
+  fetch("http://localhost/fa_web/kidsclothing.php?mode=stats")
+  .then((res) => res.json())
+  .then((data) => {
+    setStats({
+      productCount: data.total_products,
+      brandCount: data.unique_brands,
+      categoryCount: data.unique_categories,
+    });
+  })
+  .catch((err) => console.error("Error fetching stats:", err));
+
   }, []);
 
   return (

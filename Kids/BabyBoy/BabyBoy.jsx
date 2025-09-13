@@ -3,9 +3,9 @@ import { getFilteredProducts, getSortedProducts } from './ClothingData.jsx';
 import ClothingFilters from './ClothingFilters.jsx';
 import ClothingQuickNav from './ClothingQuickNav.jsx';
 import ProductCard from '../ProductCard.jsx';
-import ProductListItem from './ProductListItem.jsx';
+import ProductListItem from '../ProductListItem.jsx';
 
-const API_URL = "http://localhost/fa_web/babyboyapparel.php"; // backend URL
+const API_URL = "http://localhost/fa_web/kidsclothingcategory.php";
 
 const BabyBoyPage = () => {
   const [products, setProducts] = useState([]);
@@ -16,7 +16,7 @@ const BabyBoyPage = () => {
   const [selectedColor, setSelectedColor] = useState('all');
   const [sortBy, setSortBy] = useState('featured');
   const [searchQuery, setSearchQuery] = useState('');
-  const [priceRange, setPriceRange] = useState([0, 3000]);
+  const [priceRange, setPriceRange] = useState([0, 10000]);
   const [showFilters, setShowFilters] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -37,7 +37,9 @@ const BabyBoyPage = () => {
 useEffect(() => {
   const fetchProducts = async () => {
     try {
-      const res = await fetch(`${API_URL}?search=${encodeURIComponent(searchQuery)}`);
+      const res = await fetch(
+        `${API_URL}?table=babyboyapparel&mode=products&search=${encodeURIComponent(searchQuery)}`
+      );
       const data = await res.json();
       setProducts(data);
     } catch (err) {
@@ -46,7 +48,9 @@ useEffect(() => {
   };
 
   fetchProducts();
-}, [searchQuery]); // ✅ re-fetch whenever the user types
+}, [searchQuery]);
+
+
 
 
   // Filter and sort

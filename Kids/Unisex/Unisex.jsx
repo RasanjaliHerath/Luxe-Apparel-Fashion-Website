@@ -3,9 +3,9 @@ import { getFilteredProducts, getSortedProducts } from './ClothingData.jsx';
 import ClothingFilters from './ClothingFilters.jsx';
 import ClothingQuickNav from './ClothingQuickNav.jsx';
 import ProductCard from '../ProductCard.jsx';
-import ProductListItem from './ProductListItem.jsx';
+import ProductListItem from '../ProductListItem.jsx';
 
-const API_URL = "http://localhost/fa_web/babyunisexapparel.php"; // backend URL
+const API_URL = "http://localhost/fa_web/kidsclothingcategory.php";
 
 const UnisexPage = () => {
   const [products, setProducts] = useState([]);
@@ -16,7 +16,7 @@ const UnisexPage = () => {
   const [selectedColor, setSelectedColor] = useState('all');
   const [sortBy, setSortBy] = useState('featured');
   const [searchQuery, setSearchQuery] = useState('');
-  const [priceRange, setPriceRange] = useState([0, 5000]);
+  const [priceRange, setPriceRange] = useState([0, 10000]);
   const [showFilters, setShowFilters] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -24,19 +24,28 @@ const UnisexPage = () => {
   const productsPerPage = 6;
 
   // Fetch products from backend
-  const fetchProducts = async () => {
-    try {
-      const res = await fetch(API_URL);
-      const data = await res.json();
-      setProducts(data);
-    } catch (err) {
-      console.error("Failed to fetch products:", err);
-    }
-  };
+const fetchProducts = async (search = '') => {
+  try {
+    const url = `${API_URL}?search=${encodeURIComponent(search)}`;
+   const res = await fetch(
+        `${API_URL}?table=babyunisexapparel&mode=products&search=${encodeURIComponent(searchQuery)}`
+      );
+    const data = await res.json();
+    setProducts(data);
+  } catch (err) {
+    console.error("Failed to fetch products:", err);
+  }
+};
 
-  useEffect(() => {
-    fetchProducts();
-  }, []);
+
+useEffect(() => {
+  const delayDebounce = setTimeout(() => {
+    fetchProducts(searchQuery); // pass the query to backend
+  }, 300);
+
+  return () => clearTimeout(delayDebounce);
+}, [searchQuery]);
+
 
   // Filter and sort
   const filters = { selectedCategory, selectedBrand, selectedSize, selectedColor, searchQuery, priceRange };

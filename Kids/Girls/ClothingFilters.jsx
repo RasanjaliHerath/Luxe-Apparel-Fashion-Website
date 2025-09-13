@@ -144,25 +144,58 @@ const ClothingFilters = ({
             gap: '16px', 
             flex: 1 
           }}>
-            
-            
+                <div
+            style={{
+              display: "flex",
+              flexDirection: window.innerWidth < 640 ? "column" : "row",
+              gap: "16px",
+              flex: 1,
+            }}
+          >
+            <div style={{ position: "relative", flex: 1, maxWidth: "400px" }}>
+              <span
+                style={{
+                  position: "absolute",
+                  left: "12px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  fontSize: "18px",
+                }}
+              >
+                🔍
+              </span>
+              <input
+                type="text"
+                placeholder="Search clothing..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="luxury-input"
+                style={{ paddingLeft: "40px" }}
+              />
+            </div>
+
             <button
               onClick={() => setShowFilters(!showFilters)}
               className="luxury-button"
-              style={{ 
-                background: showFilters ? '#f59e0b' : 'transparent',
-                border: '2px solid #f59e0b',
-                color: showFilters ? '#000' : '#f59e0b'
+              style={{
+                background: showFilters ? "#f59e0b" : "transparent",
+                border: "2px solid #f59e0b",
+                color: showFilters ? "#000" : "#f59e0b",
               }}
             >
               🎛️ Filters
-              <span style={{ 
-                transform: showFilters ? 'rotate(180deg)' : 'rotate(0deg)',
-                transition: 'transform 0.3s ease'
-              }}>
+              <span
+                style={{
+                  transform: showFilters ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.3s ease",
+                }}
+              >
                 ⌄
               </span>
             </button>
+          </div>
+            
+        
           </div>
 
           {/* Sort and View Options */}
