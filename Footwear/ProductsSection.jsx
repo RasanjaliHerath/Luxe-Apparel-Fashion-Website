@@ -25,7 +25,7 @@ export default function ProductsSection({
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
         <h2 className="text-2xl font-medium text-black">
           {selectedCategory === "all"
-            ? "All Accessories"
+            ? "All Footwear"
             : categories.find((c) => c.id === selectedCategory)?.name}{" "}
           <span className="text-gray-500 ml-2">({totalFiltered} items)</span>
         </h2>

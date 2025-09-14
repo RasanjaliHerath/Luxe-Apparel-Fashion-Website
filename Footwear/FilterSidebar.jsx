@@ -31,7 +31,7 @@ export default function FilterSidebar({
 
         // Convert to array for UI
         const categoryArray = [
-          { id: "all", name: "All Accessories", count: data.length },
+          { id: "all", name: "All Footwear", count: data.length },
         ];
 
         Object.keys(categoryCounts).forEach((key) => {
