@@ -1,8 +1,6 @@
-
 import { useEffect, useRef, useState } from "react";
 import FilterSidebar from "../components/Footwear/FilterSidebar";
 import HeroSection from "../components/Footwear/HeroSection";
-import { products } from "../components/Footwear/ProductData";
 import ProductsSection from "../components/Footwear/ProductsSection";
 
 const categories = [
@@ -22,8 +20,7 @@ export function FootwearPage() {
   const [selectedSizes, setSelectedSizes] = useState([]);
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [visibleCount, setVisibleCount] = useState(6);
-
-
+  const [products, setProducts] = useState([]);
 
   const mainContentRef = useRef(null);
   const didMount = useRef(false);
@@ -34,6 +31,21 @@ export function FootwearPage() {
     sortBy: "featured"
   });
 
+  // Fetch products from backend API
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const res = await fetch("http://localhost/fa_web/footwear.php");
+        const data = await res.json();
+        setProducts(data);
+      } catch (err) {
+        console.error("Fetch products error:", err);
+      }
+    };
+    fetchProducts();
+  }, []);
+
+  // Scroll to top when filters change
   useEffect(() => {
     if (!didMount.current) {
       didMount.current = true;
@@ -45,7 +57,6 @@ export function FootwearPage() {
       };
       return;
     }
-    // Only scroll if a filter value actually changed (not on first mount)
     const prev = prevFilters.current;
     const changed =
       prev.selectedCategory !== selectedCategory ||
@@ -61,14 +72,11 @@ export function FootwearPage() {
     if (!changed) return;
     if (mainContentRef.current) {
       const topPosition = mainContentRef.current.offsetTop;
-      window.scrollTo({
-        top: topPosition,
-        behavior: "smooth",
-      });
+      window.scrollTo({ top: topPosition, behavior: "smooth" });
     }
   }, [selectedCategory, selectedSizes, selectedBrands, sortBy]);
 
-  // Always reset visibleCount to 6 when filters change
+  // Reset visibleCount on filter change
   useEffect(() => {
     setVisibleCount(6);
   }, [selectedCategory, selectedSizes, selectedBrands, sortBy]);
@@ -83,7 +91,8 @@ export function FootwearPage() {
   if (selectedSizes.length > 0) {
     filteredProducts = filteredProducts.filter(
       (product) =>
-        product.sizes && product.sizes.some((size) => selectedSizes.includes(size))
+        product.sizes &&
+        product.sizes.some((size) => selectedSizes.includes(size))
     );
   }
   if (selectedBrands.length > 0) {
@@ -93,22 +102,27 @@ export function FootwearPage() {
   }
 
   // Sorting
-  if (sortBy === "price-low") {
-    filteredProducts = [...filteredProducts].sort(
-      (a, b) =>
-        parseInt(a.price.replace(/\D/g, "")) - parseInt(b.price.replace(/\D/g, ""))
-    );
-  } else if (sortBy === "price-high") {
-    filteredProducts = [...filteredProducts].sort(
-      (a, b) =>
-        parseInt(b.price.replace(/\D/g, "")) - parseInt(a.price.replace(/\D/g, ""))
-    );
-  } else if (sortBy === "rating") {
-    filteredProducts = [...filteredProducts].sort((a, b) => b.rating - a.rating);
-  } else if (sortBy === "newest") {
-    filteredProducts = [...filteredProducts].sort(
-      (a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)
-    );
+  switch (sortBy) {
+    case "price-low":
+      filteredProducts = [...filteredProducts].sort(
+        (a, b) => parseFloat(a.price) - parseFloat(b.price)
+      );
+      break;
+    case "price-high":
+      filteredProducts = [...filteredProducts].sort(
+        (a, b) => parseFloat(b.price) - parseFloat(a.price)
+      );
+      break;
+    case "rating":
+      filteredProducts = [...filteredProducts].sort((a, b) => b.rating - a.rating);
+      break;
+    case "newest":
+      filteredProducts = [...filteredProducts].sort(
+        (a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)
+      );
+      break;
+    default:
+      break;
   }
 
   const toggleLike = (productId) => {

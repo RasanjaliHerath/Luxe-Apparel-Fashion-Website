@@ -9,7 +9,8 @@ import TestimonialSection from "../components/TestimonialSection";
 import ContactMethods from "../components/Contact/ContactMethods";
 import Timeline from "../components/InteractiveTimeline";
 import InteractiveStats from "../components/InteractiveStatsSection";
-
+import TrendingNow from '../components/TrendingNow';
+import AboutUsTeaser from '../components/AboutUsTeaser';
 import KidsClothing from "../pages/KidsClothing";
  // Ensure this path is correct
 
@@ -23,12 +24,13 @@ const Home = () => {
 
       {/* Category Section */}
       <InteractiveStats />
- <Timeline />
+ {/* <Timeline /> */}
+ <AboutUsTeaser />
       <FeaturedBrands />
      
       <CategorySection />
    
-
+<TrendingNow />
    
 
      <TestimonialSection/>
