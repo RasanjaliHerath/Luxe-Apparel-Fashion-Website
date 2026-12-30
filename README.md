@@ -1,6 +1,7 @@
+
  <div align="center">
 
-# ✨ LUXE
+#  LUXE
 
 ### Fashion Apparel E-Commerce Platform
 
@@ -70,15 +71,19 @@ Built using React.js for the frontend, PHP for backend development, and MySQL fo
 
 ### Homepage
 
-<img src="screenshots/homepage.png" width="85%" alt="LUXE Homepage" />
+<img width="85%"  alt="luxe1" src="https://github.com/user-attachments/assets/9ee41c2e-7947-4a4d-8ef7-c260236dcbd3" />
 
 ### Product Collection
 
-<img src="screenshots/products.png" width="85%" alt="LUXE Product Collection" />
+<img width="85%"  alt="luxe3" src="https://github.com/user-attachments/assets/2cf32de4-4bb5-4173-8832-c32080a40f57" />
 
-### Shopping Cart
+### Other Pages
 
-<img src="screenshots/cart.png" width="85%" alt="LUXE Shopping Cart" />
+
+<img width="85%"  alt="luxe4" src="https://github.com/user-attachments/assets/8e7b0b0e-6582-4902-89f1-85c9f02b43a8" />
+<img width="85%"  alt="luxe5" src="https://github.com/user-attachments/assets/24f694a8-0567-46b2-9c40-5bd69b6278e2" />
+<img width="85%"  alt="luxe2" src="https://github.com/user-attachments/assets/2cbf5c1b-66fb-42a2-8492-716fb1a2d343" />
+
 
 </div>
 
